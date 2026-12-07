@@ -146,6 +146,7 @@ model User {
   creditLedger     CreditLedger[]
   auditEvents      AuditEvent[]
   resolvedConflicts Conflict[]
+  enrollBatches     EnrollBatch[]
 }
 
 model Mailbox {
@@ -312,6 +313,10 @@ model Enrollment {
   finishedAt    DateTime?
   stoppedAt     DateTime?
   stoppedByUserId String?
+  /// Set when a member asks to stop the sequence; the worker then tells Apollo.
+  stopRequestedAt DateTime?
+  /// Why the last stop request did not go through (shown to the member so they can retry).
+  stopError     String?
   updatedAt     DateTime         @updatedAt
 
   prospect Prospect       @relation(fields: [prospectId], references: [id])
@@ -521,4 +526,24 @@ model ApiUsageSnapshot {
   day        Json?
   last429At  DateTime?
   capturedAt DateTime @default(now())
+}
+
+/// One click of "Enroll" on My queue. The per-prospect results are shown to the sender.
+model EnrollBatch {
+  id           String    @id @default(cuid())
+  senderUserId String
+  /// QUEUED | RUNNING | DONE | FAILED
+  status       String    @default("QUEUED")
+  prospectIds  String[]
+  /// [{ prospectId, status, reason? }] once the job has run.
+  outcomes     Json?
+  dryRun       Boolean   @default(false)
+  error        String?
+  createdAt    DateTime  @default(now())
+  finishedAt   DateTime?
+
+  sender User @relation(fields: [senderUserId], references: [id])
+
+  @@index([senderUserId, createdAt])
+  @@index([status])
 }

@@ -2,6 +2,7 @@ import { signOut } from "@/auth";
 import { AppNav, type NavItem } from "@/components/app-nav";
 import { Button } from "@/components/ui/button";
 import { requireUser } from "@/server/auth/session";
+import { apolloRunMode } from "@/server/env";
 
 async function signOutAction() {
   "use server";
@@ -10,6 +11,13 @@ async function signOutAction() {
 
 export default async function AppLayout({ children }: LayoutProps<"/">) {
   const user = await requireUser();
+  const mode = apolloRunMode();
+  const modeNotice =
+    mode === "mock"
+      ? "Mock mode: Apollo is simulated with sample data. Nothing is sent and no credits are spent."
+      : mode === "dry-run"
+        ? "Dry run: searches and sync use the real Apollo account, but contacts are not created and nobody is enrolled. Enrollments are only recorded here."
+        : null;
   const items: NavItem[] = [
     { href: "/pipeline", label: "Pipeline" },
     { href: "/my-queue", label: "My queue" },
@@ -40,7 +48,10 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
           </form>
         </div>
       </aside>
-      <main className="min-w-0 flex-1 p-6">{children}</main>
+      <div className="flex min-w-0 flex-1 flex-col">
+        {modeNotice ? <p className="border-b bg-muted px-6 py-1.5 text-xs text-muted-foreground">{modeNotice}</p> : null}
+        <main className="min-w-0 flex-1 p-6">{children}</main>
+      </div>
     </div>
   );
 }

@@ -22,7 +22,7 @@ import { randomUUID } from "node:crypto";
 import type { PrismaClient } from "@/generated/prisma/client";
 import { ApolloApiError, type ApolloClient } from "@/server/apollo/client";
 import { DRY_RUN_ID_PREFIX } from "@/server/apollo/dry-run-client";
-import { audit, SYSTEM, userActor } from "@/server/audit";
+import { audit, SYSTEM, userActor, type Actor } from "@/server/audit";
 import { isUniqueViolation, Prisma, type Tx } from "@/server/db";
 import { getEnv } from "@/server/env";
 import { log } from "@/server/log";
@@ -427,6 +427,20 @@ export async function recoverPendingEnrollments(
 }
 
 /**
+ * A company belongs to the first sender to enroll someone there. When the only
+ * enrollment behind that ownership is discarded, the company is free again.
+ */
+async function freeCompanyIfUnused(tx: Tx, prospectId: string, actor: Actor, via: string): Promise<void> {
+  const prospect = await tx.prospect.findUnique({ where: { id: prospectId }, select: { company: { select: { id: true, ownerUserId: true } } } });
+  const company = prospect?.company;
+  if (!company?.ownerUserId) return;
+  const remaining = await tx.enrollment.count({ where: { prospect: { companyId: company.id } } });
+  if (remaining > 0) return;
+  await tx.company.update({ where: { id: company.id }, data: { ownerUserId: null, ownedAt: null } });
+  await audit(tx, { actor, action: "COMPANY_OWNER_SET", entityType: "Company", entityId: company.id, payload: { ownerUserId: null, previousOwner: company.ownerUserId, via } });
+}
+
+/**
  * Admin action: discard a FAILED enrollment so the prospect can be claimed again.
  * This is the only way a failed prospect returns to the pool, and it is audited.
  */
@@ -447,6 +461,7 @@ export async function releaseFailedEnrollment(
       where: { id: e.prospectId },
       data: { ownerUserId: null, claimedAt: null, claimSequenceId: null, claimMailboxId: null },
     });
+    await freeCompanyIfUnused(tx, e.prospectId, userActor(input.adminUserId), "failed enrollment released");
     await audit(tx, {
       actor: userActor(input.adminUserId),
       action: "ENROLLMENT_RELEASED",
@@ -456,4 +471,80 @@ export async function releaseFailedEnrollment(
     });
     return { ok: true as const };
   }, TX_OPTIONS);
+}
+
+export type StopResult = { ok: true; message: string } | { ok: false; message: string };
+
+/**
+ * Stop a prospect's sequence in Apollo (no further steps are sent) and record it.
+ * Apollo may finish the stop asynchronously; the next sync confirms the contact's status.
+ */
+export async function stopEnrollment(
+  prisma: PrismaClient,
+  apollo: ApolloClient,
+  input: { prospectId: string; userId: string; now?: Date },
+): Promise<StopResult> {
+  const now = input.now ?? new Date();
+  const e = await prisma.enrollment.findUnique({ where: { prospectId: input.prospectId }, include: { prospect: true, sequence: true } });
+  if (!e) return { ok: false, message: "This prospect is not in a sequence." };
+  if (e.status === "STOPPED" || e.status === "FINISHED") return { ok: true, message: "The sequence had already ended." };
+  if (e.status === "PENDING") return { ok: false, message: "This enrollment is still being confirmed with Apollo. Try again after the next sync." };
+  if (e.status === "FAILED") return { ok: false, message: "This enrollment failed, so there is nothing to stop." };
+
+  const isDryRun = e.apolloStatus === "dry-run";
+  if (!isDryRun) {
+    if (!e.prospect.apolloContactId) return { ok: false, message: "No Apollo contact is linked to this prospect, so the sequence cannot be stopped from here." };
+    // Throws on failure: the enrollment then stays as it is and the caller reports the error.
+    await apollo.removeOrStopContacts({ emailer_campaign_ids: [e.sequence.apolloSequenceId], contact_ids: [e.prospect.apolloContactId], mode: "stop" });
+  }
+  await prisma.$transaction(async (tx) => {
+    const updated = await tx.enrollment.updateMany({
+      where: { id: e.id, status: { in: ["ACTIVE", "PAUSED"] } },
+      data: { status: "STOPPED", stoppedAt: now, stoppedByUserId: input.userId, stopError: null },
+    });
+    if (updated.count === 0) return;
+    // No reply had arrived: the prospect leaves the active columns of the pipeline.
+    if (e.prospect.stage === "IN_SEQUENCE" || e.prospect.stage === "OPENED") {
+      await setStage(tx, e.prospectId, "FINISHED_NO_REPLY", userActor(input.userId), "sequence stopped");
+    }
+    await audit(tx, {
+      actor: userActor(input.userId),
+      action: "ENROLLMENT_STOPPED",
+      entityType: "Enrollment",
+      entityId: e.id,
+      payload: { prospectId: e.prospectId, sequenceId: e.sequenceId, dryRun: isDryRun || apollo.kind === "dry-run" },
+    });
+  }, TX_OPTIONS);
+  return { ok: true, message: "Sequence stopped. No further emails will be sent to this person." };
+}
+
+/**
+ * Admin action: undo enrollments that were only ever recorded in dry-run mode, so
+ * the same prospects can be enrolled for real. Nothing was sent to Apollo for them.
+ */
+export async function purgeDryRunEnrollments(prisma: PrismaClient, input: { adminUserId: string }): Promise<number> {
+  const rows = await prisma.enrollment.findMany({ where: { apolloStatus: "dry-run", source: "APP" }, select: { id: true, prospectId: true, sequenceId: true } });
+  let purged = 0;
+  for (const row of rows) {
+    await prisma.$transaction(async (tx) => {
+      const sent = await tx.emailMessage.count({ where: { enrollmentId: row.id } });
+      if (sent > 0) return; // real emails exist: this was not a pure dry run
+      const prospect = await tx.prospect.findUnique({ where: { id: row.prospectId }, select: { stage: true } });
+      await tx.enrollment.delete({ where: { id: row.id } });
+      if (prospect && ["CLAIMED", "IN_SEQUENCE"].includes(prospect.stage)) {
+        await setStage(tx, row.prospectId, "READY", userActor(input.adminUserId), "dry-run enrollment discarded");
+        await tx.prospect.update({ where: { id: row.prospectId }, data: { ownerUserId: null, claimedAt: null, claimSequenceId: null, claimMailboxId: null } });
+      }
+      await freeCompanyIfUnused(tx, row.prospectId, userActor(input.adminUserId), "dry-run purge");
+      await audit(tx, {
+        actor: userActor(input.adminUserId),
+        action: "ENROLLMENT_RELEASED",
+        entityType: "Enrollment",
+        entityId: row.id,
+        payload: { prospectId: row.prospectId, sequenceId: row.sequenceId, reason: "dry-run purge" },
+      });
+      purged += 1;
+    }, TX_OPTIONS);
+  }
+  return purged;
 }

@@ -7,6 +7,7 @@ import type { PrismaClient } from "@/generated/prisma/client";
 import type { ApolloClient } from "@/server/apollo/client";
 import { log } from "@/server/log";
 import { enrichBatch } from "./enrich";
+import { recoverAfterRestart, runEnrollBatch, runStop } from "./enroll";
 import { QUEUES, type JobName, type JobPayloads } from "./queue";
 import { failSearch, previewSearch, runSearch } from "./source";
 
@@ -39,4 +40,7 @@ export async function registerHandlers(boss: PgBoss, deps: JobDeps): Promise<voi
   await register(boss, deps, "source.preview", previewSearch);
   await register(boss, deps, "source.run", runSearch, ({ prisma }, data, error) => failSearch(prisma, data.searchRunId, error));
   await register(boss, deps, "enrich.batch", enrichBatch);
+  await register(boss, deps, "enroll.batch", runEnrollBatch);
+  await register(boss, deps, "enroll.stop", runStop);
+  await recoverAfterRestart(deps).catch((err) => log.error("enroll.recover_failed", { error: err instanceof Error ? err.message : String(err) }));
 }

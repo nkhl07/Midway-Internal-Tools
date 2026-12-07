@@ -1,7 +1,7 @@
 import { prisma } from "@/server/db";
 
 const TABLES = [
-  "EmailMessage", "Enrollment", "ProspectStageEvent", "Prospect", "Company", "Suppression",
+  "EmailMessage", "EnrollBatch", "Enrollment", "ProspectStageEvent", "Prospect", "Company", "Suppression",
   "SearchRun", "SearchPreset", "CreditLedger", "AuditEvent", "SyncCursor", "Conflict",
   "AppSetting", "ApiUsageSnapshot", "Mailbox", "Sequence", "User",
 ];

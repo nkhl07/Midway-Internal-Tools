@@ -67,6 +67,15 @@ export function getEnv(): AppEnv {
   return cached;
 }
 
+/**
+ * What happens when the app asks Apollo to create a contact or enroll someone:
+ * mock = simulated, dry-run = logged only, live = really sent.
+ */
+export function apolloRunMode(env: AppEnv = getEnv()): "mock" | "dry-run" | "live" {
+  if (env.apolloMode === "mock") return "mock";
+  return env.dryRun ? "dry-run" : "live";
+}
+
 /** Test helper. */
 export function resetEnvCache(): void {
   cached = undefined;

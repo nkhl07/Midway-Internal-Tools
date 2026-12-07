@@ -197,17 +197,9 @@ export async function checkEnrollGate(tx: Db, input: GateInput): Promise<GateRes
     return reject("SEQUENCE_INACTIVE", "That sequence is not active in Apollo.", false);
   }
 
-  // Daily cap on NEW contacts per mailbox: enrollments started today plus slots
-  // reserved by other claims on this mailbox (this prospect's own claim excluded).
-  const dayStart = startOfDayInTimeZone(now, input.capTimeZone);
-  const startedToday = await tx.enrollment.count({
-    where: { mailboxId: mailbox.id, createdAt: { gte: dayStart }, status: { not: "FAILED" } },
-  });
-  // A claimed prospect whose enrollment row already exists is counted in startedToday, not here.
-  const reserved = await tx.prospect.count({
-    where: { stage: "CLAIMED", claimMailboxId: mailbox.id, id: { not: prospect.id }, enrollment: { is: null } },
-  });
-  if (startedToday + reserved >= mailbox.dailyNewContactCap) {
+  // Daily cap on NEW contacts per mailbox (this prospect's own claim excluded).
+  const usage = await mailboxUsageToday(tx, mailbox.id, now, input.capTimeZone, prospect.id);
+  if (usage.used >= mailbox.dailyNewContactCap) {
     return reject(
       "MAILBOX_CAP",
       `${mailbox.emailAddress} has reached its daily cap of ${mailbox.dailyNewContactCap} new contacts.`,
@@ -216,4 +208,27 @@ export async function checkEnrollGate(tx: Db, input: GateInput): Promise<GateRes
   }
 
   return { ok: true };
+}
+
+/**
+ * How much of a mailbox's daily allowance of NEW contacts is spoken for:
+ * enrollments started today, plus prospects claimed for this mailbox and not yet enrolled.
+ */
+export async function mailboxUsageToday(
+  db: Db,
+  mailboxId: string,
+  now: Date,
+  capTimeZone: string,
+  excludeProspectId?: string,
+): Promise<{ enrolledToday: number; claimed: number; used: number }> {
+  const dayStart = startOfDayInTimeZone(now, capTimeZone);
+  // Failed enrollments sent nothing, so they don't count.
+  const enrolledToday = await db.enrollment.count({
+    where: { mailboxId, createdAt: { gte: dayStart }, status: { not: "FAILED" } },
+  });
+  // A claimed prospect whose enrollment row already exists is counted above, not here.
+  const claimed = await db.prospect.count({
+    where: { stage: "CLAIMED", claimMailboxId: mailboxId, enrollment: { is: null }, ...(excludeProspectId ? { id: { not: excludeProspectId } } : {}) },
+  });
+  return { enrolledToday, claimed, used: enrolledToday + claimed };
 }
