@@ -1,0 +1,519 @@
+// Outreach pipeline schema. DRAFT for review: no migration has been generated yet.
+//
+// The no-double-email guarantee rests on these constraints (search "GUARD"):
+//   1. Prospect.emailNormalized  UNIQUE  -> one prospect per email address
+//   2. Prospect.apolloPersonId   UNIQUE  -> one prospect per Apollo person
+//   3. Enrollment.prospectId     UNIQUE  -> a prospect is enrolled at most once, ever
+//   4. Prospect.apolloContactId  UNIQUE  -> one Apollo contact per prospect
+// Postgres treats NULLs as distinct in unique indexes, so nullable unique columns
+// behave as "unique when not null".
+//
+// Extra constraints added by hand in the first migration (Prisma can't express them):
+//   - CHECK (email_normalized = lower(btrim(email)))            on Prospect
+//   - CHECK (value = lower(btrim(value)))                       on Suppression
+//   - CHECK (domain = lower(domain) AND domain NOT LIKE 'www.%') on Company
+
+// Targets Prisma 7 (latest stable). The connection URL lives in prisma.config.ts
+// (DATABASE_URL), not here, and the client connects through @prisma/adapter-pg.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ───────────────────────────── Enums ─────────────────────────────
+
+enum Role {
+  ADMIN
+  SENDER
+}
+
+enum SizeBucket {
+  SMALL
+  LARGE
+}
+
+enum ProspectStage {
+  // main path
+  SOURCED
+  READY
+  CLAIMED
+  IN_SEQUENCE
+  OPENED
+  REPLIED
+  // manual stages (only a human moves a prospect here)
+  INTERESTED
+  MEETING_BOOKED
+  PROPOSAL_SENT
+  WON
+  LOST
+  // exit states
+  UNREACHABLE
+  BOUNCED
+  UNSUBSCRIBED
+  NOT_INTERESTED
+  FINISHED_NO_REPLY
+  DO_NOT_CONTACT
+}
+
+enum EnrollmentStatus {
+  PENDING // row written, Apollo not yet confirmed
+  ACTIVE
+  PAUSED // Apollo-side pause (e.g. out-of-office, sequence inactive)
+  FINISHED
+  STOPPED // stopped or removed by us or in the Apollo UI
+  FAILED // Apollo rejected or skipped the contact; never auto-retried
+}
+
+enum EnrollmentSource {
+  APP
+  APOLLO_UI_IMPORT
+}
+
+enum MessageStatus {
+  DRAFTED
+  SCHEDULED
+  SENT
+  NOT_SENT
+  BOUNCED
+  SPAM_BLOCKED
+  FAILED
+  UNKNOWN // Apollo returned a status we don't recognise; raw value kept in apolloStatus
+}
+
+enum SuppressionType {
+  EMAIL
+  DOMAIN
+}
+
+enum SuppressionReason {
+  UNSUBSCRIBED
+  BOUNCED
+  NOT_INTERESTED
+  EXISTING_CLIENT
+  MANUAL
+}
+
+enum ConflictType {
+  DUPLICATE_RECIPIENT
+  ENROLLED_OUTSIDE_APP
+  OTHER
+}
+
+enum ActorType {
+  USER
+  SYSTEM
+}
+
+enum SearchRunStatus {
+  QUEUED
+  RUNNING
+  SUCCEEDED
+  FAILED
+  CANCELLED
+}
+
+// ───────────────────────────── People & mailboxes ─────────────────────────────
+
+/// A club member. This table is also the sign-in allowlist: Google sign-in is
+/// accepted only when a row with this email exists and active = true.
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  email        String   @unique // stored lowercase
+  role         Role     @default(SENDER)
+  apolloUserId String?  @unique
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  mailboxes        Mailbox[]
+  ownedCompanies   Company[]            @relation("CompanyOwner")
+  ownedProspects   Prospect[]           @relation("ProspectOwner")
+  enrollments      Enrollment[]
+  sentMessages     EmailMessage[]
+  stageEvents      ProspectStageEvent[]
+  suppressions     Suppression[]
+  searchRuns       SearchRun[]
+  creditLedger     CreditLedger[]
+  auditEvents      AuditEvent[]
+  resolvedConflicts Conflict[]
+}
+
+model Mailbox {
+  id                   String   @id @default(cuid())
+  userId               String
+  apolloEmailAccountId String   @unique
+  emailAddress         String
+  dailyNewContactCap   Int      @default(40)
+  /// Apollo's own per-mailbox daily send limit (email_daily_threshold), synced for display.
+  apolloDailySendLimit Int?
+  active               Boolean  @default(true)
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  user             User         @relation(fields: [userId], references: [id])
+  enrollments      Enrollment[]
+  claimedProspects Prospect[]   @relation("ProspectClaimMailbox")
+
+  @@index([userId])
+}
+
+// ───────────────────────────── Companies & prospects ─────────────────────────────
+
+model Company {
+  id            String     @id @default(cuid())
+  apolloOrgId   String?    @unique
+  name          String
+  /// Normalized: lowercase, no protocol, no "www.", no path.
+  domain        String?    @unique
+  employeeCount Int?
+  /// Set from the search that found the company; re-checked against employeeCount after enrichment.
+  sizeBucket    SizeBucket
+  industry      String?
+  fundingStage  String?
+  foundedYear   Int?
+  ownerUserId   String?
+  ownedAt       DateTime?
+  doNotContact  Boolean    @default(false)
+  raw           Json?
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+
+  owner     User?      @relation("CompanyOwner", fields: [ownerUserId], references: [id])
+  prospects Prospect[]
+
+  @@index([ownerUserId])
+  @@index([sizeBucket])
+}
+
+model Prospect {
+  id                 String        @id @default(cuid())
+  /// GUARD 2. Nullable only for contacts imported from the Apollo UI that have no person id.
+  apolloPersonId     String?       @unique
+  firstName          String?
+  /// People Search returns only an obfuscated last name; the real one arrives with enrichment.
+  lastName           String?
+  lastNameObfuscated String?
+  title              String?
+  seniority          String?
+  linkedinUrl        String?
+  companyId          String?
+  email              String?
+  /// GUARD 1. trim + lowercase of email.
+  emailNormalized    String?       @unique
+  emailStatus        String?
+  /// GUARD 4.
+  apolloContactId    String?       @unique
+  stage              ProspectStage @default(SOURCED)
+  stageChangedAt     DateTime      @default(now())
+  ownerUserId        String?
+  claimedAt          DateTime?
+  /// Sequence and mailbox chosen at claim time; the enroll job reads them from here.
+  claimSequenceId    String?
+  claimMailboxId     String?
+  sourcedBySearchId  String?
+  /// Set when enrichment is first requested. Non-null means "never enrich again".
+  enrichRequestedAt  DateTime?
+  enrichedAt         DateTime?
+  /// Set when enrichment returned an email that another prospect already holds.
+  duplicateOfId      String?
+  notes              String?
+  raw                Json?
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  company       Company?             @relation(fields: [companyId], references: [id])
+  owner         User?                @relation("ProspectOwner", fields: [ownerUserId], references: [id])
+  claimSequence Sequence?            @relation("ProspectClaimSequence", fields: [claimSequenceId], references: [id])
+  claimMailbox  Mailbox?             @relation("ProspectClaimMailbox", fields: [claimMailboxId], references: [id])
+  sourcedBy     SearchRun?           @relation(fields: [sourcedBySearchId], references: [id])
+  duplicateOf   Prospect?            @relation("ProspectDuplicate", fields: [duplicateOfId], references: [id])
+  duplicates    Prospect[]           @relation("ProspectDuplicate")
+  enrollment    Enrollment?
+  messages      EmailMessage[]
+  stageEvents   ProspectStageEvent[]
+
+  @@index([stage, ownerUserId])
+  @@index([companyId, stage])
+  @@index([ownerUserId, stage])
+  @@index([sourcedBySearchId])
+}
+
+/// Append-only history of stage changes, used for time-in-stage reporting.
+model ProspectStageEvent {
+  id          String         @id @default(cuid())
+  prospectId  String
+  fromStage   ProspectStage?
+  toStage     ProspectStage
+  actorType   ActorType
+  actorUserId String?
+  reason      String?
+  createdAt   DateTime       @default(now())
+
+  prospect Prospect @relation(fields: [prospectId], references: [id], onDelete: Cascade)
+  actor    User?    @relation(fields: [actorUserId], references: [id])
+
+  @@index([prospectId, createdAt])
+  @@index([toStage, createdAt])
+}
+
+// ───────────────────────────── Sequences, enrollments, emails ─────────────────────────────
+
+model Sequence {
+  id               String    @id @default(cuid())
+  apolloSequenceId String    @unique
+  name             String
+  active           Boolean   @default(true)
+  archived         Boolean   @default(false)
+  numSteps         Int?
+  apolloOwnerId    String?
+  /// Result of the last opt-out text check on this sequence's sent emails. Null = not checked yet.
+  hasOptOutText    Boolean?
+  lastSyncedAt     DateTime?
+  raw              Json?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  enrollments      Enrollment[]
+  messages         EmailMessage[]
+  claimedProspects Prospect[]     @relation("ProspectClaimSequence")
+}
+
+model Enrollment {
+  id            String           @id @default(cuid())
+  /// GUARD 3. One enrollment per prospect, ever. Extra enrollments that Apollo
+  /// reports for the same person are recorded as Conflict rows, not here.
+  prospectId    String           @unique
+  sequenceId    String
+  senderUserId  String
+  mailboxId     String?
+  status        EnrollmentStatus @default(PENDING)
+  source        EnrollmentSource @default(APP)
+  /// Groups the prospects sent to Apollo in one enroll job.
+  batchId       String?
+  /// Apollo's skip reason code (e.g. contacts_active_in_other_campaigns) or our own error text.
+  error         String?
+  apolloStatus  String?
+  currentStep   Int?
+  /// When the row was written (PENDING). Used for the mailbox daily cap.
+  createdAt     DateTime         @default(now())
+  /// When Apollo confirmed the enrollment.
+  enrolledAt    DateTime?
+  finishedAt    DateTime?
+  stoppedAt     DateTime?
+  stoppedByUserId String?
+  updatedAt     DateTime         @updatedAt
+
+  prospect Prospect       @relation(fields: [prospectId], references: [id])
+  sequence Sequence       @relation(fields: [sequenceId], references: [id])
+  sender   User           @relation(fields: [senderUserId], references: [id])
+  mailbox  Mailbox?       @relation(fields: [mailboxId], references: [id])
+  messages EmailMessage[]
+
+  @@index([mailboxId, createdAt])
+  @@index([senderUserId, status])
+  @@index([sequenceId, status])
+  @@index([status])
+  @@index([batchId])
+}
+
+model EmailMessage {
+  id              String        @id @default(cuid())
+  apolloMessageId String        @unique
+  enrollmentId    String?
+  prospectId      String?
+  /// Set even when enrollmentId is null, so emails from a duplicate sequence stay attributable.
+  sequenceId      String?
+  apolloContactId String?
+  toEmail         String
+  /// trim + lowercase of toEmail. The pre-enroll gate looks addresses up here.
+  toEmailNormalized String
+  fromEmail       String?
+  senderUserId    String?
+  stepNumber      Int?
+  subject         String?
+  status          MessageStatus @default(UNKNOWN)
+  apolloStatus    String?
+  notSentReason   String?
+  replyClass      String?
+  numOpens        Int           @default(0)
+  numClicks       Int           @default(0)
+  scheduledAt     DateTime?
+  sentAt          DateTime?
+  /// Apollo documents no per-open or per-click timestamps. These hold the time
+  /// the sync first saw the event, so they can lag by up to one sync interval.
+  openedAt        DateTime?
+  clickedAt       DateTime?
+  repliedAt       DateTime?
+  bouncedAt       DateTime?
+  unsubscribedAt  DateTime?
+  raw             Json
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  enrollment Enrollment? @relation(fields: [enrollmentId], references: [id])
+  prospect   Prospect?   @relation(fields: [prospectId], references: [id])
+  sequence   Sequence?   @relation(fields: [sequenceId], references: [id])
+  sender     User?       @relation(fields: [senderUserId], references: [id])
+
+  @@index([toEmailNormalized])
+  @@index([prospectId, stepNumber])
+  @@index([enrollmentId])
+  @@index([sequenceId, sentAt])
+  @@index([senderUserId, sentAt])
+  @@index([status, sentAt])
+}
+
+// ───────────────────────────── Suppression ─────────────────────────────
+
+model Suppression {
+  id            String            @id @default(cuid())
+  /// Normalized email address or domain.
+  value         String            @unique
+  type          SuppressionType
+  reason        SuppressionReason
+  note          String?
+  addedByUserId String?
+  createdAt     DateTime          @default(now())
+
+  addedBy User? @relation(fields: [addedByUserId], references: [id])
+
+  @@index([type])
+}
+
+// ───────────────────────────── Sourcing & credits ─────────────────────────────
+
+model SearchPreset {
+  id         String     @id @default(cuid())
+  name       String     @unique
+  /// Company Search and People Search filters, validated by Zod on read and write.
+  filters    Json
+  sizeBucket SizeBucket
+  active     Boolean    @default(true)
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+
+  runs SearchRun[]
+}
+
+model SearchRun {
+  id             String          @id @default(cuid())
+  presetId       String
+  startedById    String
+  status         SearchRunStatus @default(QUEUED)
+  targetCount    Int
+  /// total_entries from the preview call.
+  previewTotal   Int?
+  /// Snapshot of the filters used, so later preset edits don't rewrite history.
+  filters        Json
+  companiesFound Int             @default(0)
+  prospectsAdded Int             @default(0)
+  skippedExisting Int            @default(0)
+  skippedSuppressed Int          @default(0)
+  creditsUsed    Decimal         @default(0) @db.Decimal(10, 2)
+  /// Resume position (company page, company index).
+  position       Json?
+  error          String?
+  createdAt      DateTime        @default(now())
+  startedAt      DateTime?
+  finishedAt     DateTime?
+
+  preset    SearchPreset @relation(fields: [presetId], references: [id])
+  startedBy User         @relation(fields: [startedById], references: [id])
+  prospects Prospect[]
+
+  @@index([status])
+}
+
+model CreditLedger {
+  id          String   @id @default(cuid())
+  /// e.g. PEOPLE_BULK_MATCH, COMPANY_SEARCH
+  action      String
+  /// Apollo reports fractional credits_consumed on bulk enrichment.
+  creditsUsed Decimal  @db.Decimal(10, 2)
+  prospectIds String[]
+  searchRunId String?
+  userId      String?
+  createdAt   DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id])
+
+  @@index([createdAt])
+  @@index([userId, createdAt])
+}
+
+// ───────────────────────────── Audit, sync, conflicts, settings ─────────────────────────────
+
+model AuditEvent {
+  id          String    @id @default(cuid())
+  actorType   ActorType
+  actorUserId String?
+  /// e.g. PROSPECT_CLAIMED, ENROLLMENT_CREATED, STAGE_CHANGED, SUPPRESSION_ADDED, SETTING_CHANGED
+  action      String
+  entityType  String
+  entityId    String
+  payload     Json?
+  createdAt   DateTime  @default(now())
+
+  actor User? @relation(fields: [actorUserId], references: [id])
+
+  @@index([entityType, entityId, createdAt])
+  @@index([actorUserId, createdAt])
+  @@index([action, createdAt])
+}
+
+model SyncCursor {
+  /// Job name, e.g. "sync:messages", "sync:contacts".
+  job           String    @id
+  lastRunAt     DateTime?
+  lastSuccessAt DateTime?
+  position      Json?
+  lastError     String?
+  updatedAt     DateTime  @updatedAt
+}
+
+model Conflict {
+  id           String       @id @default(cuid())
+  type         ConflictType
+  /// Stable key (e.g. "dup:<email>:<apolloSequenceId>") so a re-run of
+  /// reconciliation never files the same conflict twice.
+  dedupeKey    String       @unique
+  prospectId   String?
+  details      Json
+  resolved     Boolean      @default(false)
+  resolvedById String?
+  resolvedAt   DateTime?
+  resolution   String?
+  createdAt    DateTime     @default(now())
+
+  resolvedBy User? @relation(fields: [resolvedById], references: [id])
+
+  @@index([resolved, createdAt])
+  @@index([prospectId])
+}
+
+/// Admin-editable settings (size buckets, seniorities per bucket, max active
+/// prospects per company, require-verified-email, cap timezone, compliance checklist).
+/// Values are validated by Zod; every change writes an AuditEvent.
+model AppSetting {
+  key         String   @id
+  value       Json
+  updatedById String?
+  updatedAt   DateTime @updatedAt
+}
+
+/// Latest per-endpoint limits and usage from Apollo's usage stats endpoint and
+/// rate-limit response headers. Written by the worker, read by /admin.
+model ApiUsageSnapshot {
+  endpoint   String   @id
+  minute     Json?
+  hour       Json?
+  day        Json?
+  last429At  DateTime?
+  capturedAt DateTime @default(now())
+}
