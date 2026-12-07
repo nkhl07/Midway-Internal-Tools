@@ -12,7 +12,8 @@ export const metadata = { title: "Sign in" };
 const ERRORS: Record<string, string> = {
   AccessDenied: "That Google account isn't on the member list. Ask an admin to add your email.",
   CredentialsSignin: "That member isn't on the list or has been deactivated.",
-  Configuration: "Sign-in isn't configured yet. Check AUTH_GOOGLE_ID and AUTH_GOOGLE_SECRET.",
+  // Auth.js reports every server-side failure as "Configuration"; the log says which.
+  Configuration: "Sign-in failed on the server. An admin can find the reason in the web service's log, on a line starting with [auth][error].",
 };
 
 async function signInWithGoogle() {
