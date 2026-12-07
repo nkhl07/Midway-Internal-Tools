@@ -9,7 +9,7 @@ import { PgBoss, type Job } from "pg-boss";
 import { getApolloClient } from "@/server/apollo";
 import { prisma } from "@/server/db";
 import { getEnv } from "@/server/env";
-import { registerHandlers } from "@/server/jobs/handlers";
+import { registerHandlers, scheduleJobs } from "@/server/jobs/handlers";
 import { ensureQueues } from "@/server/jobs/queue";
 import { log } from "@/server/log";
 
@@ -26,6 +26,7 @@ async function main(): Promise<void> {
   await boss.start({ attempts: 10 });
   await ensureQueues(boss);
   await registerHandlers(boss, { prisma, apollo });
+  await scheduleJobs(boss, { prisma, apollo });
   log.info("worker.ready");
 
   let stopping = false;

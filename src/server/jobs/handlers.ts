@@ -10,6 +10,7 @@ import { enrichBatch } from "./enrich";
 import { recoverAfterRestart, runEnrollBatch, runStop } from "./enroll";
 import { QUEUES, type JobName, type JobPayloads } from "./queue";
 import { failSearch, previewSearch, runSearch } from "./source";
+import { runDirectory, runSyncAll, runSyncFull, runUsage } from "./sync";
 
 export type JobDeps = { prisma: PrismaClient; apollo: ApolloClient };
 
@@ -42,5 +43,27 @@ export async function registerHandlers(boss: PgBoss, deps: JobDeps): Promise<voi
   await register(boss, deps, "enrich.batch", enrichBatch);
   await register(boss, deps, "enroll.batch", runEnrollBatch);
   await register(boss, deps, "enroll.stop", runStop);
+  await register(boss, deps, "sync.all", runSyncAll);
+  await register(boss, deps, "sync.full", runSyncFull);
+  await register(boss, deps, "apollo.directory", runDirectory);
+  await register(boss, deps, "apollo.usage", runUsage);
   await recoverAfterRestart(deps).catch((err) => log.error("enroll.recover_failed", { error: err instanceof Error ? err.message : String(err) }));
+}
+
+/** Cron schedules (UTC). pg-boss stores them in Postgres, so calling this on every start is safe. */
+export const SCHEDULES: { name: JobName; cron: string; why: string }[] = [
+  { name: "sync.all", cron: "*/10 * * * *", why: "every 10 minutes" },
+  { name: "sync.full", cron: "30 7 * * *", why: "nightly full pass (07:30 UTC)" },
+  { name: "apollo.directory", cron: "5 * * * *", why: "hourly: Apollo users and mailboxes" },
+  { name: "apollo.usage", cron: "*/30 * * * *", why: "every 30 minutes: API usage and credits" },
+];
+
+export async function scheduleJobs(boss: PgBoss, deps: JobDeps): Promise<void> {
+  for (const s of SCHEDULES) await boss.schedule(s.name, s.cron, {});
+  // Don't wait for the first cron tick after a deploy.
+  await boss.send("apollo.directory", {});
+  await boss.send("apollo.usage", {});
+  await boss.send("sync.all", {});
+  const full = await deps.prisma.syncCursor.findUnique({ where: { job: "sync:full" } });
+  if (!full?.lastSuccessAt) await boss.send("sync.full", {});
 }
