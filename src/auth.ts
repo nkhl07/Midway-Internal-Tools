@@ -4,6 +4,7 @@ import Google from "next-auth/providers/google";
 import { findAllowedUser, isSignInAllowed } from "@/server/auth/allowlist";
 import { prisma } from "@/server/db";
 import { getEnv } from "@/server/env";
+import { log } from "@/server/log";
 
 export const DEV_LOGIN_PROVIDER = "dev-login";
 
@@ -24,6 +25,24 @@ if (!process.env.AUTH_URL && !process.env.NEXTAUTH_URL) {
   if (url) process.env.AUTH_URL = url;
 }
 
+/** Drops spaces, line breaks and surrounding quotes picked up when pasting into a host's dashboard. */
+function pasted(value: string | undefined): string | undefined {
+  const v = value?.trim().replace(/^(["'])([\s\S]*)\1$/, "$2").trim();
+  return v ? v : undefined;
+}
+const googleId = pasted(process.env.AUTH_GOOGLE_ID);
+const googleSecret = pasted(process.env.AUTH_GOOGLE_SECRET);
+
+// Say what looks wrong at start-up, without printing either value.
+if (googleId && !googleId.endsWith(".apps.googleusercontent.com")) {
+  log.warn("AUTH_GOOGLE_ID does not look like a Google OAuth client ID (they end in .apps.googleusercontent.com)");
+}
+if (googleSecret && !/^GOCSPX-\S+$/.test(googleSecret)) {
+  log.warn("AUTH_GOOGLE_SECRET does not look like a Google OAuth client secret (they start with GOCSPX- and contain no spaces)", {
+    length: googleSecret.length,
+  });
+}
+
 /**
  * Auth.js: Google sign-in, JWT sessions, no adapter tables.
  * Who may sign in is decided by the User table (see allowlist.ts). The session
@@ -37,7 +56,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth(() => {
     session: { strategy: "jwt", maxAge: 60 * 60 * 24 * 14 },
     pages: { signIn: "/login", error: "/login" },
     providers: [
-      Google,
+      Google({ clientId: googleId, clientSecret: googleSecret }),
       // Local development only: sign in as an allowlisted member without Google.
       // getEnv() forces devLogin to false when NODE_ENV=production.
       ...(env.devLogin
