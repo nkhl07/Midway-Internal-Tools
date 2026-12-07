@@ -86,7 +86,7 @@ Tests run against a real Postgres database (`TEST_DATABASE_URL`, created by dock
 | `TEST_DATABASE_URL` | tests only | A separate database for `npm test`. Must differ from `DATABASE_URL` |
 | `AUTH_SECRET` | web | Session signing secret. Generate with `npx auth secret` |
 | `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | web | Google OAuth client (see below) |
-| `AUTH_URL` | web, optional | Public URL of the app. Only needed if the host header can't be trusted |
+| `AUTH_URL` | web | Public URL of the app, e.g. `https://outreach.example.org`. Google sends people back here after sign-in. On Render and Railway it defaults to the address the host gives the service; set it when you use a custom domain or another host |
 | `SEED_ADMIN_EMAIL` | web | Google account of the first admin. Used only while no active admin exists |
 | `AUTH_DEV_LOGIN` | web, local only | `true` = sign in as any member without Google. Ignored when `NODE_ENV=production` |
 | `APOLLO_MODE` | web, worker | `mock` (simulated) or `live`. Set it explicitly in production so both processes agree |
@@ -156,6 +156,7 @@ Both processes run from the one [Dockerfile](Dockerfile):
 2. In Render choose **New → Blueprint** and pick the repository.
 3. Render asks for the values marked `sync: false`: `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, `SEED_ADMIN_EMAIL` (web) and `APOLLO_API_KEY` (worker). `AUTH_SECRET` is generated and `DATABASE_URL` is wired to the database.
 4. After the first deploy, add `https://<web-service>.onrender.com/api/auth/callback/google` to the Google OAuth client and sign in as the first admin.
+5. With a custom domain, set `AUTH_URL` on the web service to `https://your-domain` and add `https://your-domain/api/auth/callback/google` to the Google OAuth client.
 
 The Blueprint starts in **live + dry run**. When you are ready to send, set `DRY_RUN` to `false` in the `midway-outreach-shared` environment group; both services pick it up.
 

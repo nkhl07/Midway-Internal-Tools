@@ -8,6 +8,23 @@ import { getEnv } from "@/server/env";
 export const DEV_LOGIN_PROVIDER = "dev-login";
 
 /**
+ * Behind a host's proxy, Next.js sees the request as coming to its own
+ * internal address (e.g. https://localhost:10000 on Render), and Auth.js would
+ * send that to Google as the address to return to. Auth.js uses AUTH_URL
+ * instead when it is set; if it isn't, take the public address the host
+ * provides. Set AUTH_URL yourself when using a custom domain.
+ */
+function hostPublicUrl(): string | undefined {
+  if (process.env.RENDER_EXTERNAL_URL) return process.env.RENDER_EXTERNAL_URL;
+  if (process.env.RAILWAY_PUBLIC_DOMAIN) return `https://${process.env.RAILWAY_PUBLIC_DOMAIN}`;
+  return undefined;
+}
+if (!process.env.AUTH_URL && !process.env.NEXTAUTH_URL) {
+  const url = hostPublicUrl();
+  if (url) process.env.AUTH_URL = url;
+}
+
+/**
  * Auth.js: Google sign-in, JWT sessions, no adapter tables.
  * Who may sign in is decided by the User table (see allowlist.ts). The session
  * only carries the email; role and active status are re-read from the database
