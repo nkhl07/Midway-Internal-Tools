@@ -10,6 +10,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { formatDateTime, formatNumber, plural } from "@/lib/format";
 import { STAGE_LABEL } from "@/lib/stages";
 import { requireUser } from "@/server/auth/session";
+import { getRules } from "@/server/settings";
 import { prisma } from "@/server/db";
 import { mailboxUsageToday } from "@/server/dedup/gate";
 import { apolloRunMode, getEnv } from "@/server/env";
@@ -68,6 +69,15 @@ export default async function MyQueuePage() {
   ]);
   const usage = await Promise.all(mailboxes.map((m) => mailboxUsageToday(prisma, m.id, now, env.capTimezone)));
 
+  // What the admin has not yet confirmed about the sequence templates (CAN-SPAM).
+  const { compliance } = await getRules(prisma);
+  const unchecked = [
+    compliance.realSenderIdentity ? null : "a real sender identity",
+    compliance.physicalMailingAddress ? null : "a physical mailing address",
+    compliance.workingOptOutLine ? null : "a working opt-out line",
+  ].filter((x): x is string => x !== null);
+  const noOptOut = sequences.filter((q) => q.hasOptOutText === false);
+
   const inFlightIds = new Set(batches.filter((b) => b.status === "QUEUED" || b.status === "RUNNING").flatMap((b) => b.prospectIds));
   const claimedRows: ClaimedRow[] = claimed.map((p) => ({
     id: p.id,
@@ -102,6 +112,23 @@ export default async function MyQueuePage() {
       <PageHeader title="My queue" description="Claim ready prospects, review them, then enroll them into one of your Apollo sequences." />
 
       <div className="flex flex-col gap-6">
+        {unchecked.length > 0 || noOptOut.length > 0 ? (
+          <Alert>
+            <AlertTitle>Before you enroll: check your sequence&apos;s emails</AlertTitle>
+            <AlertDescription>
+              {unchecked.length > 0 ? (
+                <p>
+                  An admin has not yet confirmed that the sequence templates have {unchecked.join(", ").replace(/, ([^,]*)$/, " and $1")}. US law (CAN-SPAM) requires all three in every email{user.role === "ADMIN" ? "; tick them off under Admin, Compliance once you have checked." : "."}
+                </p>
+              ) : null}
+              {noOptOut.length > 0 ? (
+                <p>
+                  No opt-out wording was found in recent emails from: {noOptOut.map((q) => q.name).join(", ")}. Add an unsubscribe line in Apollo before enrolling anyone in {noOptOut.length === 1 ? "it" : "them"}.
+                </p>
+              ) : null}
+            </AlertDescription>
+          </Alert>
+        ) : null}
         {mailboxes.length === 0 ? (
           <Alert variant="destructive">
             <AlertTitle>No Apollo mailbox is mapped to you</AlertTitle>

@@ -117,6 +117,7 @@ export async function releaseFailedAction(enrollmentId: string): Promise<ActionR
   return runAction("queue.releaseFailed", { admin: true }, async (user) => {
     const r = await releaseFailedEnrollment(prisma, { enrollmentId, adminUserId: user.id });
     revalidatePath("/my-queue");
+    revalidatePath("/admin");
     return r.ok ? { ok: true, message: "Released. The prospect is ready to claim again." } : r;
   });
 }

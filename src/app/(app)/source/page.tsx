@@ -8,6 +8,7 @@ import { formatDateTime, formatNumber, plural } from "@/lib/format";
 import { requireUser } from "@/server/auth/session";
 import { prisma } from "@/server/db";
 import { getRules, type Rules } from "@/server/settings";
+import { getCreditSnapshot, leadCreditsLeft } from "@/server/sync/usage";
 import { describeFilters, parsePresetFilters } from "@/server/sourcing/filters";
 import { archivePresetAction, cancelRunAction, startRunAction } from "./actions";
 import { EnrichDialog, NewPresetDialog, NewSearchForm } from "./source-forms";
@@ -37,12 +38,14 @@ const STATUS: Record<string, { label: string; variant: "default" | "secondary" |
 
 export default async function SourcePage() {
   const user = await requireUser();
-  const [rules, presets, runs, month] = await Promise.all([
+  const [rules, presets, runs, month, creditSnapshot] = await Promise.all([
     getRules(prisma),
     prisma.searchPreset.findMany({ where: { active: true }, orderBy: { name: "asc" } }),
     prisma.searchRun.findMany({ orderBy: { createdAt: "desc" }, take: 25, include: { preset: true, startedBy: { select: { name: true } } } }),
     prisma.creditLedger.aggregate({ _sum: { creditsUsed: true }, where: { createdAt: { gte: new Date(new Date().getFullYear(), new Date().getMonth(), 1) } } }),
+    getCreditSnapshot(prisma),
   ]);
+  const creditsLeft = leadCreditsLeft(creditSnapshot);
   const runIds = runs.map((r) => r.id);
   const [byStage, waiting, inFlight] = await Promise.all([
     prisma.prospect.groupBy({ by: ["sourcedBySearchId", "stage"], where: { sourcedBySearchId: { in: runIds } }, _count: { _all: true } }),
@@ -154,7 +157,7 @@ export default async function SourcePage() {
                                 Cancel
                               </ActionButton>
                             ) : null}
-                            {toEnrich > 0 && ["SUCCEEDED", "CANCELLED", "FAILED"].includes(run.status) ? <EnrichDialog runId={run.id} available={toEnrich} creditsLeft={null} /> : null}
+                            {toEnrich > 0 && ["SUCCEEDED", "CANCELLED", "FAILED"].includes(run.status) ? <EnrichDialog runId={run.id} available={toEnrich} creditsLeft={creditsLeft} /> : null}
                           </div>
                         </TableCell>
                       </TableRow>
