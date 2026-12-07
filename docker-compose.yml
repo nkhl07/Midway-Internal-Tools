@@ -1,0 +1,21 @@
+# Local development: Postgres only. Run the app with `npm run dev` and `npm run worker`.
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: midway
+      POSTGRES_PASSWORD: midway
+      POSTGRES_DB: midway
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/init-test-db.sql:/docker-entrypoint-initdb.d/init-test-db.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U midway -d midway"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

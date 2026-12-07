@@ -1,0 +1,54 @@
+[
+ {
+  "id": "406e1fc568af082d82a8f3b9",
+  "name": "Seed-stage founders: intro",
+  "archived": false,
+  "active": true,
+  "num_steps": 3,
+  "user_id": "1995398d121b54b1e5a434de",
+  "max_emails_per_day": 100,
+  "created_at": "2026-09-01T15:00:00.000Z",
+  "last_used_at": "2026-12-05T15:00:00.000Z",
+  "mark_finished_if_reply": true,
+  "creation_type": "new"
+ },
+ {
+  "id": "193c3feae761f319b316e6cc",
+  "name": "Series A ops leaders",
+  "archived": false,
+  "active": true,
+  "num_steps": 4,
+  "user_id": "f314cf775314aefaadf38095",
+  "max_emails_per_day": 100,
+  "created_at": "2026-09-01T15:00:00.000Z",
+  "last_used_at": "2026-12-05T15:00:00.000Z",
+  "mark_finished_if_reply": true,
+  "creation_type": "new"
+ },
+ {
+  "id": "6a323c8b190ad7ab03733aeb",
+  "name": "Growth-stage directors",
+  "archived": false,
+  "active": true,
+  "num_steps": 3,
+  "user_id": "a57562e2b7af55d306375fd3",
+  "max_emails_per_day": 100,
+  "created_at": "2026-09-01T15:00:00.000Z",
+  "last_used_at": "2026-12-05T15:00:00.000Z",
+  "mark_finished_if_reply": true,
+  "creation_type": "new"
+ },
+ {
+  "id": "1f9b98eff2362d63a08491b9",
+  "name": "Old pilot (archived)",
+  "archived": true,
+  "active": false,
+  "num_steps": 2,
+  "user_id": "1995398d121b54b1e5a434de",
+  "max_emails_per_day": 100,
+  "created_at": "2026-09-01T15:00:00.000Z",
+  "last_used_at": "2026-12-05T15:00:00.000Z",
+  "mark_finished_if_reply": true,
+  "creation_type": "new"
+ }
+]

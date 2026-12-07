@@ -1,0 +1,2250 @@
+[
+ {
+  "id": "2c64d21151c7b56684434244",
+  "name": "Swiftport",
+  "website_url": "http://www.swiftport.example",
+  "primary_domain": "swiftport.example",
+  "linkedin_url": "http://www.linkedin.com/company/swiftport",
+  "founded_year": 2016,
+  "estimated_num_employees": 172,
+  "industry": "logistics & supply chain",
+  "keywords": [
+   "e-commerce",
+   "marketplace",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 67000000,
+  "latest_funding_round_date": "2022-03-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "e7d7239eeeae602bcfd1e83d",
+  "name": "Quietmint",
+  "website_url": "http://www.quietmint.example",
+  "primary_domain": "quietmint.example",
+  "linkedin_url": "http://www.linkedin.com/company/quietmint",
+  "founded_year": 2012,
+  "estimated_num_employees": 111,
+  "industry": "computer software",
+  "keywords": [
+   "saas",
+   "marketplace",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 3000000,
+  "latest_funding_round_date": "2023-06-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "8812e0a4b7492598594d9fdb",
+  "name": "Pixelbase",
+  "website_url": "http://www.pixelbase.example",
+  "primary_domain": "pixelbase.example",
+  "linkedin_url": "http://www.linkedin.com/company/pixelbase",
+  "founded_year": 2025,
+  "estimated_num_employees": 136,
+  "industry": "marketing & advertising",
+  "keywords": [
+   "climate",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 67000000,
+  "latest_funding_round_date": "2022-10-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "e0f40d14ec9c80e2b85c6c74",
+  "name": "Cedarnest",
+  "website_url": "http://www.cedarnest.example",
+  "primary_domain": "cedarnest.example",
+  "linkedin_url": "http://www.linkedin.com/company/cedarnest",
+  "founded_year": 2014,
+  "estimated_num_employees": 193,
+  "industry": "consumer goods",
+  "keywords": [
+   "climate",
+   "b2b",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 66000000,
+  "latest_funding_round_date": "2024-07-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "2d6e940960b300a92b34ef9e",
+  "name": "Onyxstack",
+  "website_url": "http://www.onyxstack.example",
+  "primary_domain": "onyxstack.example",
+  "linkedin_url": "http://www.linkedin.com/company/onyxstack",
+  "founded_year": 2012,
+  "estimated_num_employees": 41,
+  "industry": "renewables & environment",
+  "keywords": [
+   "climate",
+   "fintech",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 46000000,
+  "latest_funding_round_date": "2023-12-15T00:00:00.000+00:00",
+  "country": "United Kingdom"
+ },
+ {
+  "id": "2a97380013f6dd4080f224fd",
+  "name": "Harbormint",
+  "website_url": "http://www.harbormint.example",
+  "primary_domain": "harbormint.example",
+  "linkedin_url": "http://www.linkedin.com/company/harbormint",
+  "founded_year": 2018,
+  "estimated_num_employees": 200,
+  "industry": "hospital & health care",
+  "keywords": [
+   "b2b",
+   "e-commerce",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 45000000,
+  "latest_funding_round_date": "2022-09-15T00:00:00.000+00:00",
+  "country": "Canada"
+ },
+ {
+  "id": "50b7a76ef97c2cc5edffd580",
+  "name": "Vectorscale",
+  "website_url": "http://www.vectorscale.example",
+  "primary_domain": "vectorscale.example",
+  "linkedin_url": "http://www.linkedin.com/company/vectorscale",
+  "founded_year": 2021,
+  "estimated_num_employees": 170,
+  "industry": "renewables & environment",
+  "keywords": [
+   "climate",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 63000000,
+  "latest_funding_round_date": "2026-03-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "69246124dd6329dd675e3a67",
+  "name": "Pixelpath",
+  "website_url": "http://www.pixelpath.example",
+  "primary_domain": "pixelpath.example",
+  "linkedin_url": "http://www.linkedin.com/company/pixelpath",
+  "founded_year": 2017,
+  "estimated_num_employees": 12,
+  "industry": "internet",
+  "keywords": [
+   "edtech",
+   "ai",
+   "startup"
+  ],
+  "latest_funding_stage": null,
+  "total_funding": null,
+  "latest_funding_round_date": null,
+  "country": "United States"
+ },
+ {
+  "id": "c350794d2ab9494a00ca24b5",
+  "name": "Openpath",
+  "website_url": "http://www.openpath.example",
+  "primary_domain": "openpath.example",
+  "linkedin_url": "http://www.linkedin.com/company/openpath",
+  "founded_year": 2021,
+  "estimated_num_employees": 49,
+  "industry": "renewables & environment",
+  "keywords": [
+   "startup",
+   "saas"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 47000000,
+  "latest_funding_round_date": "2026-05-15T00:00:00.000+00:00",
+  "country": "United Kingdom"
+ },
+ {
+  "id": "096b2f14687a96308a4dfdac",
+  "name": "Mapleshift",
+  "website_url": "http://www.mapleshift.example",
+  "primary_domain": "mapleshift.example",
+  "linkedin_url": "http://www.linkedin.com/company/mapleshift",
+  "founded_year": 2023,
+  "estimated_num_employees": 55,
+  "industry": "information technology & services",
+  "keywords": [
+   "fintech",
+   "marketplace",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 1000000,
+  "latest_funding_round_date": "2026-07-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "da934ed397bb15dc641c1e13",
+  "name": "Copperleaf",
+  "website_url": "http://www.copperleaf.example",
+  "primary_domain": "copperleaf.example",
+  "linkedin_url": "http://www.linkedin.com/company/copperleaf",
+  "founded_year": 2024,
+  "estimated_num_employees": 158,
+  "industry": "e-learning",
+  "keywords": [
+   "edtech",
+   "developer tools",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 28000000,
+  "latest_funding_round_date": "2026-10-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "8e651dfeab045b1204ca5a43",
+  "name": "Summitsync",
+  "website_url": "http://www.summitsync.example",
+  "primary_domain": "summitsync.example",
+  "linkedin_url": "http://www.linkedin.com/company/summitsync",
+  "founded_year": 2013,
+  "estimated_num_employees": 90,
+  "industry": "information technology & services",
+  "keywords": [
+   "fintech",
+   "b2b",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 79000000,
+  "latest_funding_round_date": "2024-05-15T00:00:00.000+00:00",
+  "country": "United Kingdom"
+ },
+ {
+  "id": "ba86ce5381b4aa3fbb3ac937",
+  "name": "Emberfield",
+  "website_url": "http://www.emberfield.example",
+  "primary_domain": "emberfield.example",
+  "linkedin_url": "http://www.linkedin.com/company/emberfield",
+  "founded_year": 2017,
+  "estimated_num_employees": 39,
+  "industry": "hospital & health care",
+  "keywords": [
+   "fintech",
+   "b2b",
+   "startup"
+  ],
+  "latest_funding_stage": null,
+  "total_funding": null,
+  "latest_funding_round_date": null,
+  "country": "United States"
+ },
+ {
+  "id": "c997f2e9e75e4e11e3d90d6b",
+  "name": "Vectorgrid",
+  "website_url": "http://www.vectorgrid.example",
+  "primary_domain": "vectorgrid.example",
+  "linkedin_url": "http://www.linkedin.com/company/vectorgrid",
+  "founded_year": 2017,
+  "estimated_num_employees": 135,
+  "industry": "computer software",
+  "keywords": [
+   "analytics",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 17000000,
+  "latest_funding_round_date": "2026-07-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "b81690a9db7f8e0cf25e6438",
+  "name": "Pixelfield",
+  "website_url": "http://www.pixelfield.example",
+  "primary_domain": "pixelfield.example",
+  "linkedin_url": "http://www.linkedin.com/company/pixelfield",
+  "founded_year": 2024,
+  "estimated_num_employees": 12,
+  "industry": "logistics & supply chain",
+  "keywords": [
+   "e-commerce",
+   "analytics",
+   "startup"
+  ],
+  "latest_funding_stage": null,
+  "total_funding": null,
+  "latest_funding_round_date": null,
+  "country": "United States"
+ },
+ {
+  "id": "2abe13612e2a3d024d253abc",
+  "name": "Bluecraft",
+  "website_url": "http://www.bluecraft.example",
+  "primary_domain": "bluecraft.example",
+  "linkedin_url": "http://www.linkedin.com/company/bluecraft",
+  "founded_year": 2025,
+  "estimated_num_employees": 168,
+  "industry": "renewables & environment",
+  "keywords": [
+   "b2b",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 22000000,
+  "latest_funding_round_date": "2025-01-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "eff2d8b395954e41d53c879e",
+  "name": "Harborport",
+  "website_url": "http://www.harborport.example",
+  "primary_domain": "harborport.example",
+  "linkedin_url": "http://www.linkedin.com/company/harborport",
+  "founded_year": 2014,
+  "estimated_num_employees": 159,
+  "industry": "consumer goods",
+  "keywords": [
+   "edtech",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 3000000,
+  "latest_funding_round_date": "2023-07-15T00:00:00.000+00:00",
+  "country": "United Kingdom"
+ },
+ {
+  "id": "790c77c15d1b8232ff3c1927",
+  "name": "Fablebeam",
+  "website_url": "http://www.fablebeam.example",
+  "primary_domain": "fablebeam.example",
+  "linkedin_url": "http://www.linkedin.com/company/fablebeam",
+  "founded_year": 2016,
+  "estimated_num_employees": 55,
+  "industry": "hospital & health care",
+  "keywords": [
+   "ai",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 21000000,
+  "latest_funding_round_date": "2024-12-15T00:00:00.000+00:00",
+  "country": "United Kingdom"
+ },
+ {
+  "id": "1ceb042ad83f635ad7f325f3",
+  "name": "Clearstack",
+  "website_url": "http://www.clearstack.example",
+  "primary_domain": "clearstack.example",
+  "linkedin_url": "http://www.linkedin.com/company/clearstack",
+  "founded_year": 2017,
+  "estimated_num_employees": 164,
+  "industry": "marketing & advertising",
+  "keywords": [
+   "edtech",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 44000000,
+  "latest_funding_round_date": "2025-01-15T00:00:00.000+00:00",
+  "country": "Canada"
+ },
+ {
+  "id": "ba002c6a50298906408a11a0",
+  "name": "Solarscale",
+  "website_url": "http://www.solarscale.example",
+  "primary_domain": "solarscale.example",
+  "linkedin_url": "http://www.linkedin.com/company/solarscale",
+  "founded_year": 2014,
+  "estimated_num_employees": 87,
+  "industry": "logistics & supply chain",
+  "keywords": [
+   "ai",
+   "healthtech",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 40000000,
+  "latest_funding_round_date": "2022-09-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "ab8f7f3de4b87dc61e223189",
+  "name": "Kitebeam",
+  "website_url": "http://www.kitebeam.example",
+  "primary_domain": "kitebeam.example",
+  "linkedin_url": "http://www.linkedin.com/company/kitebeam",
+  "founded_year": 2017,
+  "estimated_num_employees": 37,
+  "industry": "computer software",
+  "keywords": [
+   "startup",
+   "ai"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 80000000,
+  "latest_funding_round_date": "2022-06-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "a2a3b8941843ae40b3e20d8e",
+  "name": "Summitshift",
+  "website_url": "http://www.summitshift.example",
+  "primary_domain": "summitshift.example",
+  "linkedin_url": "http://www.linkedin.com/company/summitshift",
+  "founded_year": 2024,
+  "estimated_num_employees": 187,
+  "industry": "computer software",
+  "keywords": [
+   "startup",
+   "e-commerce"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 20000000,
+  "latest_funding_round_date": "2026-01-15T00:00:00.000+00:00",
+  "country": "Canada"
+ },
+ {
+  "id": "5de1ffc67d7a58b634250a06",
+  "name": "Juniperline",
+  "website_url": "http://www.juniperline.example",
+  "primary_domain": "juniperline.example",
+  "linkedin_url": "http://www.linkedin.com/company/juniperline",
+  "founded_year": 2012,
+  "estimated_num_employees": 61,
+  "industry": "computer software",
+  "keywords": [
+   "e-commerce",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 62000000,
+  "latest_funding_round_date": "2024-06-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "e6c2300c9e9290fb88213721",
+  "name": "Onyxcraft",
+  "website_url": "http://www.onyxcraft.example",
+  "primary_domain": "onyxcraft.example",
+  "linkedin_url": "http://www.linkedin.com/company/onyxcraft",
+  "founded_year": 2020,
+  "estimated_num_employees": 179,
+  "industry": "hospital & health care",
+  "keywords": [
+   "e-commerce",
+   "saas",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 52000000,
+  "latest_funding_round_date": "2022-06-15T00:00:00.000+00:00",
+  "country": "Canada"
+ },
+ {
+  "id": "e70370b8de03a24d59466b27",
+  "name": "Tidalstack",
+  "website_url": "http://www.tidalstack.example",
+  "primary_domain": "tidalstack.example",
+  "linkedin_url": "http://www.linkedin.com/company/tidalstack",
+  "founded_year": 2016,
+  "estimated_num_employees": 19,
+  "industry": "logistics & supply chain",
+  "keywords": [
+   "fintech",
+   "ai",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 48000000,
+  "latest_funding_round_date": "2023-11-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "90d7c9875251b7b1d08e6d6c",
+  "name": "Harborshift",
+  "website_url": "http://www.harborshift.example",
+  "primary_domain": "harborshift.example",
+  "linkedin_url": "http://www.linkedin.com/company/harborshift",
+  "founded_year": 2015,
+  "estimated_num_employees": 33,
+  "industry": "internet",
+  "keywords": [
+   "healthtech",
+   "e-commerce",
+   "startup"
+  ],
+  "latest_funding_stage": null,
+  "total_funding": null,
+  "latest_funding_round_date": null,
+  "country": "United States"
+ },
+ {
+  "id": "6952ad1097947ffef764dc6b",
+  "name": "Quietbeam",
+  "website_url": "http://www.quietbeam.example",
+  "primary_domain": "quietbeam.example",
+  "linkedin_url": "http://www.linkedin.com/company/quietbeam",
+  "founded_year": 2012,
+  "estimated_num_employees": 16,
+  "industry": "consumer goods",
+  "keywords": [
+   "climate",
+   "ai",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 70000000,
+  "latest_funding_round_date": "2022-04-15T00:00:00.000+00:00",
+  "country": "Canada"
+ },
+ {
+  "id": "8e0a5f9e68b7e4b168c4e9cc",
+  "name": "Openforge",
+  "website_url": "http://www.openforge.example",
+  "primary_domain": "openforge.example",
+  "linkedin_url": "http://www.linkedin.com/company/openforge",
+  "founded_year": 2013,
+  "estimated_num_employees": 134,
+  "industry": "information technology & services",
+  "keywords": [
+   "developer tools",
+   "healthtech",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 22000000,
+  "latest_funding_round_date": "2024-11-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "94b14968cf36fb86e273caeb",
+  "name": "Summitforge",
+  "website_url": "http://www.summitforge.example",
+  "primary_domain": "summitforge.example",
+  "linkedin_url": "http://www.linkedin.com/company/summitforge",
+  "founded_year": 2012,
+  "estimated_num_employees": 82,
+  "industry": "hospital & health care",
+  "keywords": [
+   "fintech",
+   "climate",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 6000000,
+  "latest_funding_round_date": "2026-06-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "1046f728b5e7444ce294f3ee",
+  "name": "Lumenmint",
+  "website_url": "http://www.lumenmint.example",
+  "primary_domain": "lumenmint.example",
+  "linkedin_url": "http://www.linkedin.com/company/lumenmint",
+  "founded_year": 2024,
+  "estimated_num_employees": 93,
+  "industry": "logistics & supply chain",
+  "keywords": [
+   "developer tools",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 8000000,
+  "latest_funding_round_date": "2023-02-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "310407a566401af758e03f17",
+  "name": "Copperscale",
+  "website_url": "http://www.copperscale.example",
+  "primary_domain": "copperscale.example",
+  "linkedin_url": "http://www.linkedin.com/company/copperscale",
+  "founded_year": 2019,
+  "estimated_num_employees": 78,
+  "industry": "computer software",
+  "keywords": [
+   "developer tools",
+   "fintech",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 72000000,
+  "latest_funding_round_date": "2023-06-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "86cc9ff98c1c1245c5e9cfe8",
+  "name": "Orbitnest",
+  "website_url": "http://www.orbitnest.example",
+  "primary_domain": "orbitnest.example",
+  "linkedin_url": "http://www.linkedin.com/company/orbitnest",
+  "founded_year": 2023,
+  "estimated_num_employees": 179,
+  "industry": "computer software",
+  "keywords": [
+   "developer tools",
+   "marketplace",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 13000000,
+  "latest_funding_round_date": "2025-12-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "dde42e6dac3c978e9169aa67",
+  "name": "Harborforge",
+  "website_url": "http://www.harborforge.example",
+  "primary_domain": "harborforge.example",
+  "linkedin_url": "http://www.linkedin.com/company/harborforge",
+  "founded_year": 2022,
+  "estimated_num_employees": 20,
+  "industry": "hospital & health care",
+  "keywords": [
+   "healthtech",
+   "analytics",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 30000000,
+  "latest_funding_round_date": "2025-08-15T00:00:00.000+00:00",
+  "country": "Canada"
+ },
+ {
+  "id": "8828008213f2d5f2aec2694e",
+  "name": "Vectorforge",
+  "website_url": "http://www.vectorforge.example",
+  "primary_domain": "vectorforge.example",
+  "linkedin_url": "http://www.linkedin.com/company/vectorforge",
+  "founded_year": 2020,
+  "estimated_num_employees": 170,
+  "industry": "renewables & environment",
+  "keywords": [
+   "e-commerce",
+   "healthtech",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 38000000,
+  "latest_funding_round_date": "2024-12-15T00:00:00.000+00:00",
+  "country": "United Kingdom"
+ },
+ {
+  "id": "5875de0208c13a1af053e409",
+  "name": "Kiteforge",
+  "website_url": "http://www.kiteforge.example",
+  "primary_domain": "kiteforge.example",
+  "linkedin_url": "http://www.linkedin.com/company/kiteforge",
+  "founded_year": 2013,
+  "estimated_num_employees": 166,
+  "industry": "computer software",
+  "keywords": [
+   "healthtech",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 41000000,
+  "latest_funding_round_date": "2024-11-15T00:00:00.000+00:00",
+  "country": "Canada"
+ },
+ {
+  "id": "b758e0778f88fa8f55489a4a",
+  "name": "Brightshift",
+  "website_url": "http://www.brightshift.example",
+  "primary_domain": "brightshift.example",
+  "linkedin_url": "http://www.linkedin.com/company/brightshift",
+  "founded_year": 2021,
+  "estimated_num_employees": 32,
+  "industry": "hospital & health care",
+  "keywords": [
+   "startup",
+   "developer tools"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 21000000,
+  "latest_funding_round_date": "2022-02-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "379ba6936f58074313477503",
+  "name": "Swiftfield",
+  "website_url": "http://www.swiftfield.example",
+  "primary_domain": "swiftfield.example",
+  "linkedin_url": "http://www.linkedin.com/company/swiftfield",
+  "founded_year": 2023,
+  "estimated_num_employees": 174,
+  "industry": "e-learning",
+  "keywords": [
+   "b2b",
+   "marketplace",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 75000000,
+  "latest_funding_round_date": "2023-01-15T00:00:00.000+00:00",
+  "country": "Canada"
+ },
+ {
+  "id": "b69a0546f8d48b4fa470617b",
+  "name": "Fablelabs",
+  "website_url": "http://www.fablelabs.example",
+  "primary_domain": "fablelabs.example",
+  "linkedin_url": "http://www.linkedin.com/company/fablelabs",
+  "founded_year": 2023,
+  "estimated_num_employees": 81,
+  "industry": "renewables & environment",
+  "keywords": [
+   "ai",
+   "healthtech",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 18000000,
+  "latest_funding_round_date": "2022-05-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "4f31fc9486c7f988e8efc1f8",
+  "name": "Atlassync",
+  "website_url": "http://www.atlassync.example",
+  "primary_domain": "atlassync.example",
+  "linkedin_url": "http://www.linkedin.com/company/atlassync",
+  "founded_year": 2020,
+  "estimated_num_employees": 21,
+  "industry": "financial services",
+  "keywords": [
+   "saas",
+   "developer tools",
+   "startup"
+  ],
+  "latest_funding_stage": null,
+  "total_funding": null,
+  "latest_funding_round_date": null,
+  "country": "United States"
+ },
+ {
+  "id": "85c74f22a1ec3672bd2678e0",
+  "name": "Fableleaf",
+  "website_url": "http://www.fableleaf.example",
+  "primary_domain": "fableleaf.example",
+  "linkedin_url": "http://www.linkedin.com/company/fableleaf",
+  "founded_year": 2013,
+  "estimated_num_employees": 182,
+  "industry": "internet",
+  "keywords": [
+   "saas",
+   "e-commerce",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 43000000,
+  "latest_funding_round_date": "2022-07-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "e8074fb1c5f55481e80749cf",
+  "name": "Pixelmint",
+  "website_url": "http://www.pixelmint.example",
+  "primary_domain": "pixelmint.example",
+  "linkedin_url": "http://www.linkedin.com/company/pixelmint",
+  "founded_year": 2013,
+  "estimated_num_employees": 142,
+  "industry": "financial services",
+  "keywords": [
+   "developer tools",
+   "ai",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 16000000,
+  "latest_funding_round_date": "2022-03-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "86e406b2d517b12ed46f86a4",
+  "name": "Ironforge",
+  "website_url": "http://www.ironforge.example",
+  "primary_domain": "ironforge.example",
+  "linkedin_url": "http://www.linkedin.com/company/ironforge",
+  "founded_year": 2025,
+  "estimated_num_employees": 149,
+  "industry": "internet",
+  "keywords": [
+   "fintech",
+   "ai",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 52000000,
+  "latest_funding_round_date": "2026-07-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "75d856023bf016a211c5f01f",
+  "name": "Atlasbeam",
+  "website_url": "http://www.atlasbeam.example",
+  "primary_domain": "atlasbeam.example",
+  "linkedin_url": "http://www.linkedin.com/company/atlasbeam",
+  "founded_year": 2022,
+  "estimated_num_employees": 11,
+  "industry": "consumer goods",
+  "keywords": [
+   "saas",
+   "e-commerce",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 6000000,
+  "latest_funding_round_date": "2024-07-15T00:00:00.000+00:00",
+  "country": "United Kingdom"
+ },
+ {
+  "id": "edcb4fd66076e93b6928fb97",
+  "name": "Atlaspath",
+  "website_url": "http://www.atlaspath.example",
+  "primary_domain": "atlaspath.example",
+  "linkedin_url": "http://www.linkedin.com/company/atlaspath",
+  "founded_year": 2025,
+  "estimated_num_employees": 189,
+  "industry": "financial services",
+  "keywords": [
+   "healthtech",
+   "edtech",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 41000000,
+  "latest_funding_round_date": "2026-09-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "06efcf0cb7f43ed9792f7276",
+  "name": "Brightfield",
+  "website_url": "http://www.brightfield.example",
+  "primary_domain": "brightfield.example",
+  "linkedin_url": "http://www.linkedin.com/company/brightfield",
+  "founded_year": 2023,
+  "estimated_num_employees": 184,
+  "industry": "information technology & services",
+  "keywords": [
+   "analytics",
+   "climate",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 16000000,
+  "latest_funding_round_date": "2022-12-15T00:00:00.000+00:00",
+  "country": "Canada"
+ },
+ {
+  "id": "bb2b0b0ba477ea258cfbd7f6",
+  "name": "Orbitloop",
+  "website_url": "http://www.orbitloop.example",
+  "primary_domain": "orbitloop.example",
+  "linkedin_url": "http://www.linkedin.com/company/orbitloop",
+  "founded_year": 2019,
+  "estimated_num_employees": 48,
+  "industry": "marketing & advertising",
+  "keywords": [
+   "fintech",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 65000000,
+  "latest_funding_round_date": "2023-05-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "f54e4f5faaf39a1cb22922a6",
+  "name": "Opennest",
+  "website_url": "http://www.opennest.example",
+  "primary_domain": "opennest.example",
+  "linkedin_url": "http://www.linkedin.com/company/opennest",
+  "founded_year": 2014,
+  "estimated_num_employees": 149,
+  "industry": "e-learning",
+  "keywords": [
+   "climate",
+   "healthtech",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 32000000,
+  "latest_funding_round_date": "2026-01-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "35c83cb2b035752bc4dc8040",
+  "name": "Onyxbeam",
+  "website_url": "http://www.onyxbeam.example",
+  "primary_domain": "onyxbeam.example",
+  "linkedin_url": "http://www.linkedin.com/company/onyxbeam",
+  "founded_year": 2015,
+  "estimated_num_employees": 45,
+  "industry": "information technology & services",
+  "keywords": [
+   "climate",
+   "e-commerce",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 17000000,
+  "latest_funding_round_date": "2026-09-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "a4d097075a1f42c3ab0ed567",
+  "name": "Brightstack",
+  "website_url": "http://www.brightstack.example",
+  "primary_domain": "brightstack.example",
+  "linkedin_url": "http://www.linkedin.com/company/brightstack",
+  "founded_year": 2018,
+  "estimated_num_employees": 25,
+  "industry": "financial services",
+  "keywords": [
+   "fintech",
+   "marketplace",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 45000000,
+  "latest_funding_round_date": "2023-04-15T00:00:00.000+00:00",
+  "country": "Canada"
+ },
+ {
+  "id": "1bebbc10c7caf40bbbb8e791",
+  "name": "Swiftscale",
+  "website_url": "http://www.swiftscale.example",
+  "primary_domain": "swiftscale.example",
+  "linkedin_url": "http://www.linkedin.com/company/swiftscale",
+  "founded_year": 2024,
+  "estimated_num_employees": 143,
+  "industry": "internet",
+  "keywords": [
+   "ai",
+   "saas",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 56000000,
+  "latest_funding_round_date": "2026-02-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "e962d0ebc34f357263d81ba7",
+  "name": "Swiftbase",
+  "website_url": "http://www.swiftbase.example",
+  "primary_domain": "swiftbase.example",
+  "linkedin_url": "http://www.linkedin.com/company/swiftbase",
+  "founded_year": 2025,
+  "estimated_num_employees": 195,
+  "industry": "renewables & environment",
+  "keywords": [
+   "b2b",
+   "climate",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 67000000,
+  "latest_funding_round_date": "2025-10-15T00:00:00.000+00:00",
+  "country": "United Kingdom"
+ },
+ {
+  "id": "b48d9cde0e4fa0caae13ddd7",
+  "name": "Orbitsync",
+  "website_url": "http://www.orbitsync.example",
+  "primary_domain": "orbitsync.example",
+  "linkedin_url": "http://www.linkedin.com/company/orbitsync",
+  "founded_year": 2016,
+  "estimated_num_employees": 196,
+  "industry": "hospital & health care",
+  "keywords": [
+   "developer tools",
+   "marketplace",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 26000000,
+  "latest_funding_round_date": "2025-01-15T00:00:00.000+00:00",
+  "country": "Canada"
+ },
+ {
+  "id": "205a921c69190e6c14d1674e",
+  "name": "Tidalbeam",
+  "website_url": "http://www.tidalbeam.example",
+  "primary_domain": "tidalbeam.example",
+  "linkedin_url": "http://www.linkedin.com/company/tidalbeam",
+  "founded_year": 2022,
+  "estimated_num_employees": 40,
+  "industry": "marketing & advertising",
+  "keywords": [
+   "saas",
+   "climate",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 21000000,
+  "latest_funding_round_date": "2022-12-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "7e4c3462d2e05453d5b4da14",
+  "name": "Vectormint",
+  "website_url": "http://www.vectormint.example",
+  "primary_domain": "vectormint.example",
+  "linkedin_url": "http://www.linkedin.com/company/vectormint",
+  "founded_year": 2020,
+  "estimated_num_employees": 96,
+  "industry": "computer software",
+  "keywords": [
+   "b2b",
+   "healthtech",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 25000000,
+  "latest_funding_round_date": "2023-12-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "e22a288cb1d5d46cd478406b",
+  "name": "Tidalline",
+  "website_url": "http://www.tidalline.example",
+  "primary_domain": "tidalline.example",
+  "linkedin_url": "http://www.linkedin.com/company/tidalline",
+  "founded_year": 2015,
+  "estimated_num_employees": 29,
+  "industry": "internet",
+  "keywords": [
+   "marketplace",
+   "developer tools",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 76000000,
+  "latest_funding_round_date": "2023-11-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "4af51c7b75b385e8c74e21e6",
+  "name": "Nimbusgrid",
+  "website_url": "http://www.nimbusgrid.example",
+  "primary_domain": "nimbusgrid.example",
+  "linkedin_url": "http://www.linkedin.com/company/nimbusgrid",
+  "founded_year": 2020,
+  "estimated_num_employees": 57,
+  "industry": "e-learning",
+  "keywords": [
+   "edtech",
+   "developer tools",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 77000000,
+  "latest_funding_round_date": "2022-10-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "eaf6196ba26198ed259412b2",
+  "name": "Orbitmint",
+  "website_url": "http://www.orbitmint.example",
+  "primary_domain": "orbitmint.example",
+  "linkedin_url": "http://www.linkedin.com/company/orbitmint",
+  "founded_year": 2013,
+  "estimated_num_employees": 93,
+  "industry": "marketing & advertising",
+  "keywords": [
+   "developer tools",
+   "saas",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 74000000,
+  "latest_funding_round_date": "2025-11-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "d296814c313c510107811815",
+  "name": "Ironloop",
+  "website_url": "http://www.ironloop.example",
+  "primary_domain": "ironloop.example",
+  "linkedin_url": "http://www.linkedin.com/company/ironloop",
+  "founded_year": 2025,
+  "estimated_num_employees": 130,
+  "industry": "e-learning",
+  "keywords": [
+   "developer tools",
+   "edtech",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 6000000,
+  "latest_funding_round_date": "2026-01-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "baa41ef93ee02229580155f3",
+  "name": "Brightloop",
+  "website_url": "http://www.brightloop.example",
+  "primary_domain": "brightloop.example",
+  "linkedin_url": "http://www.linkedin.com/company/brightloop",
+  "founded_year": 2021,
+  "estimated_num_employees": 126,
+  "industry": "financial services",
+  "keywords": [
+   "startup",
+   "marketplace"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 33000000,
+  "latest_funding_round_date": "2026-06-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "3c7b79179eaa7b5c8f7f4174",
+  "name": "Vectorbase",
+  "website_url": "http://www.vectorbase.example",
+  "primary_domain": "vectorbase.example",
+  "linkedin_url": "http://www.linkedin.com/company/vectorbase",
+  "founded_year": 2024,
+  "estimated_num_employees": 185,
+  "industry": "logistics & supply chain",
+  "keywords": [
+   "climate",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 7000000,
+  "latest_funding_round_date": "2023-09-15T00:00:00.000+00:00",
+  "country": "United Kingdom"
+ },
+ {
+  "id": "2c3db6baa439868554da401c",
+  "name": "Maplesync",
+  "website_url": "http://www.maplesync.example",
+  "primary_domain": "maplesync.example",
+  "linkedin_url": "http://www.linkedin.com/company/maplesync",
+  "founded_year": 2020,
+  "estimated_num_employees": 109,
+  "industry": "renewables & environment",
+  "keywords": [
+   "healthtech",
+   "saas",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 16000000,
+  "latest_funding_round_date": "2025-02-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "6bd07eed3d8f1a40b58a85f4",
+  "name": "Pixelleaf",
+  "website_url": "http://www.pixelleaf.example",
+  "primary_domain": "pixelleaf.example",
+  "linkedin_url": "http://www.linkedin.com/company/pixelleaf",
+  "founded_year": 2012,
+  "estimated_num_employees": 116,
+  "industry": "computer software",
+  "keywords": [
+   "edtech",
+   "marketplace",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 68000000,
+  "latest_funding_round_date": "2024-03-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "5719f650571606f4c8893d57",
+  "name": "Riverforge",
+  "website_url": "http://www.riverforge.example",
+  "primary_domain": "riverforge.example",
+  "linkedin_url": "http://www.linkedin.com/company/riverforge",
+  "founded_year": 2024,
+  "estimated_num_employees": 166,
+  "industry": "hospital & health care",
+  "keywords": [
+   "marketplace",
+   "developer tools",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 54000000,
+  "latest_funding_round_date": "2023-12-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "c66387759e1cbbfc246cbdb6",
+  "name": "Cedarscale",
+  "website_url": "http://www.cedarscale.example",
+  "primary_domain": "cedarscale.example",
+  "linkedin_url": "http://www.linkedin.com/company/cedarscale",
+  "founded_year": 2022,
+  "estimated_num_employees": 178,
+  "industry": "hospital & health care",
+  "keywords": [
+   "healthtech",
+   "marketplace",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 37000000,
+  "latest_funding_round_date": "2026-06-15T00:00:00.000+00:00",
+  "country": "Canada"
+ },
+ {
+  "id": "455d4e3329db962290775fa3",
+  "name": "Harborlabs",
+  "website_url": "http://www.harborlabs.example",
+  "primary_domain": "harborlabs.example",
+  "linkedin_url": "http://www.linkedin.com/company/harborlabs",
+  "founded_year": 2014,
+  "estimated_num_employees": 190,
+  "industry": "marketing & advertising",
+  "keywords": [
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 41000000,
+  "latest_funding_round_date": "2026-01-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "31118bd931a79312bbfdfe98",
+  "name": "Pixelworks",
+  "website_url": "http://www.pixelworks.example",
+  "primary_domain": "pixelworks.example",
+  "linkedin_url": "http://www.linkedin.com/company/pixelworks",
+  "founded_year": 2019,
+  "estimated_num_employees": 190,
+  "industry": "logistics & supply chain",
+  "keywords": [
+   "analytics",
+   "edtech",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 49000000,
+  "latest_funding_round_date": "2024-03-15T00:00:00.000+00:00",
+  "country": "United Kingdom"
+ },
+ {
+  "id": "10534a145fb2ad251b139587",
+  "name": "Orbitleaf",
+  "website_url": "http://www.orbitleaf.example",
+  "primary_domain": "orbitleaf.example",
+  "linkedin_url": "http://www.linkedin.com/company/orbitleaf",
+  "founded_year": 2015,
+  "estimated_num_employees": 52,
+  "industry": "computer software",
+  "keywords": [
+   "saas",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 12000000,
+  "latest_funding_round_date": "2025-04-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "60bc356cd66817790a0a1a24",
+  "name": "Orbitbeam",
+  "website_url": "http://www.orbitbeam.example",
+  "primary_domain": "orbitbeam.example",
+  "linkedin_url": "http://www.linkedin.com/company/orbitbeam",
+  "founded_year": 2022,
+  "estimated_num_employees": 99,
+  "industry": "computer software",
+  "keywords": [
+   "saas",
+   "ai",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 46000000,
+  "latest_funding_round_date": "2026-03-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "3ba7c374096e76bbfcabd86a",
+  "name": "Junipersync",
+  "website_url": "http://www.junipersync.example",
+  "primary_domain": "junipersync.example",
+  "linkedin_url": "http://www.linkedin.com/company/junipersync",
+  "founded_year": 2020,
+  "estimated_num_employees": 86,
+  "industry": "logistics & supply chain",
+  "keywords": [
+   "healthtech",
+   "analytics",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 33000000,
+  "latest_funding_round_date": "2023-06-15T00:00:00.000+00:00",
+  "country": "United Kingdom"
+ },
+ {
+  "id": "145291587c83572e951153ad",
+  "name": "Atlasloop",
+  "website_url": "http://www.atlasloop.example",
+  "primary_domain": "atlasloop.example",
+  "linkedin_url": "http://www.linkedin.com/company/atlasloop",
+  "founded_year": 2019,
+  "estimated_num_employees": 80,
+  "industry": "information technology & services",
+  "keywords": [
+   "startup",
+   "edtech"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 78000000,
+  "latest_funding_round_date": "2024-08-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "cecae0a949fd72b38948b75a",
+  "name": "Junipernest",
+  "website_url": "http://www.junipernest.example",
+  "primary_domain": "junipernest.example",
+  "linkedin_url": "http://www.linkedin.com/company/junipernest",
+  "founded_year": 2024,
+  "estimated_num_employees": 1034,
+  "industry": "e-learning",
+  "keywords": [
+   "saas",
+   "edtech",
+   "startup"
+  ],
+  "latest_funding_stage": "Series C",
+  "total_funding": 78000000,
+  "latest_funding_round_date": "2025-02-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "cd065d5234a8e49103716450",
+  "name": "Arcwave",
+  "website_url": "http://www.arcwave.example",
+  "primary_domain": "arcwave.example",
+  "linkedin_url": "http://www.linkedin.com/company/arcwave",
+  "founded_year": 2018,
+  "estimated_num_employees": 637,
+  "industry": "marketing & advertising",
+  "keywords": [
+   "marketplace",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 57000000,
+  "latest_funding_round_date": "2023-01-15T00:00:00.000+00:00",
+  "country": "Canada"
+ },
+ {
+  "id": "ff5b5f3ac19a9989ca355fea",
+  "name": "Summitport",
+  "website_url": "http://www.summitport.example",
+  "primary_domain": "summitport.example",
+  "linkedin_url": "http://www.linkedin.com/company/summitport",
+  "founded_year": 2019,
+  "estimated_num_employees": 439,
+  "industry": "e-learning",
+  "keywords": [
+   "analytics",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 36000000,
+  "latest_funding_round_date": "2024-07-15T00:00:00.000+00:00",
+  "country": "Canada"
+ },
+ {
+  "id": "5634023adfdc80c7c136fc01",
+  "name": "Swiftline",
+  "website_url": "http://www.swiftline.example",
+  "primary_domain": "swiftline.example",
+  "linkedin_url": "http://www.linkedin.com/company/swiftline",
+  "founded_year": 2015,
+  "estimated_num_employees": 766,
+  "industry": "e-learning",
+  "keywords": [
+   "startup",
+   "analytics"
+  ],
+  "latest_funding_stage": "Series C",
+  "total_funding": 41000000,
+  "latest_funding_round_date": "2026-09-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "a19d35a8e6a86752aba4c584",
+  "name": "Pixelline",
+  "website_url": "http://www.pixelline.example",
+  "primary_domain": "pixelline.example",
+  "linkedin_url": "http://www.linkedin.com/company/pixelline",
+  "founded_year": 2021,
+  "estimated_num_employees": 570,
+  "industry": "renewables & environment",
+  "keywords": [
+   "fintech",
+   "e-commerce",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 55000000,
+  "latest_funding_round_date": "2023-02-15T00:00:00.000+00:00",
+  "country": "United Kingdom"
+ },
+ {
+  "id": "440c58766fe724c7c79debfb",
+  "name": "Clearloop",
+  "website_url": "http://www.clearloop.example",
+  "primary_domain": "clearloop.example",
+  "linkedin_url": "http://www.linkedin.com/company/clearloop",
+  "founded_year": 2017,
+  "estimated_num_employees": 1093,
+  "industry": "financial services",
+  "keywords": [
+   "fintech",
+   "developer tools",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 9000000,
+  "latest_funding_round_date": "2025-01-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "37f8d47059ab8e975c91b0f9",
+  "name": "Kitelabs",
+  "website_url": "http://www.kitelabs.example",
+  "primary_domain": "kitelabs.example",
+  "linkedin_url": "http://www.linkedin.com/company/kitelabs",
+  "founded_year": 2025,
+  "estimated_num_employees": 1566,
+  "industry": "financial services",
+  "keywords": [
+   "edtech",
+   "ai",
+   "startup"
+  ],
+  "latest_funding_stage": "Series C",
+  "total_funding": 5000000,
+  "latest_funding_round_date": "2026-02-15T00:00:00.000+00:00",
+  "country": "Canada"
+ },
+ {
+  "id": "3631fa9e69325c16eb2c1b82",
+  "name": "Bluestack",
+  "website_url": "http://www.bluestack.example",
+  "primary_domain": "bluestack.example",
+  "linkedin_url": "http://www.linkedin.com/company/bluestack",
+  "founded_year": 2013,
+  "estimated_num_employees": 1585,
+  "industry": "financial services",
+  "keywords": [
+   "developer tools",
+   "edtech",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 46000000,
+  "latest_funding_round_date": "2022-09-15T00:00:00.000+00:00",
+  "country": "United Kingdom"
+ },
+ {
+  "id": "f4be3ccadb491b51c86109e5",
+  "name": "Lumenbeam",
+  "website_url": "http://www.lumenbeam.example",
+  "primary_domain": "lumenbeam.example",
+  "linkedin_url": "http://www.linkedin.com/company/lumenbeam",
+  "founded_year": 2023,
+  "estimated_num_employees": 1178,
+  "industry": "marketing & advertising",
+  "keywords": [
+   "edtech",
+   "startup"
+  ],
+  "latest_funding_stage": "Series C",
+  "total_funding": 29000000,
+  "latest_funding_round_date": "2025-08-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "b74fa382927e4c1f4b712286",
+  "name": "Riverpath",
+  "website_url": "http://www.riverpath.example",
+  "primary_domain": "riverpath.example",
+  "linkedin_url": "http://www.linkedin.com/company/riverpath",
+  "founded_year": 2014,
+  "estimated_num_employees": 997,
+  "industry": "information technology & services",
+  "keywords": [
+   "marketplace",
+   "healthtech",
+   "startup"
+  ],
+  "latest_funding_stage": null,
+  "total_funding": null,
+  "latest_funding_round_date": null,
+  "country": "United Kingdom"
+ },
+ {
+  "id": "4d68bec280b828435c16673b",
+  "name": "Brightbase",
+  "website_url": "http://www.brightbase.example",
+  "primary_domain": "brightbase.example",
+  "linkedin_url": "http://www.linkedin.com/company/brightbase",
+  "founded_year": 2023,
+  "estimated_num_employees": 348,
+  "industry": "hospital & health care",
+  "keywords": [
+   "fintech",
+   "saas",
+   "startup"
+  ],
+  "latest_funding_stage": null,
+  "total_funding": null,
+  "latest_funding_round_date": null,
+  "country": "United States"
+ },
+ {
+  "id": "a59ae224b4546e4c9794ba02",
+  "name": "Maplepath",
+  "website_url": "http://www.maplepath.example",
+  "primary_domain": "maplepath.example",
+  "linkedin_url": "http://www.linkedin.com/company/maplepath",
+  "founded_year": 2015,
+  "estimated_num_employees": 429,
+  "industry": "information technology & services",
+  "keywords": [
+   "marketplace",
+   "ai",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 61000000,
+  "latest_funding_round_date": "2024-09-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "48206a3cfb6876918d35c5cf",
+  "name": "Arcgrid",
+  "website_url": "http://www.arcgrid.example",
+  "primary_domain": "arcgrid.example",
+  "linkedin_url": "http://www.linkedin.com/company/arcgrid",
+  "founded_year": 2016,
+  "estimated_num_employees": 1236,
+  "industry": "e-learning",
+  "keywords": [
+   "analytics",
+   "saas",
+   "startup"
+  ],
+  "latest_funding_stage": "Series C",
+  "total_funding": 56000000,
+  "latest_funding_round_date": "2026-03-15T00:00:00.000+00:00",
+  "country": "United Kingdom"
+ },
+ {
+  "id": "416b738904692fcb44f0eaae",
+  "name": "Tidalnest",
+  "website_url": "http://www.tidalnest.example",
+  "primary_domain": "tidalnest.example",
+  "linkedin_url": "http://www.linkedin.com/company/tidalnest",
+  "founded_year": 2017,
+  "estimated_num_employees": 1967,
+  "industry": "information technology & services",
+  "keywords": [
+   "developer tools",
+   "fintech",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 67000000,
+  "latest_funding_round_date": "2025-05-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "8f233127fdbb4763a8d43bf8",
+  "name": "Brightlabs",
+  "website_url": "http://www.brightlabs.example",
+  "primary_domain": "brightlabs.example",
+  "linkedin_url": "http://www.linkedin.com/company/brightlabs",
+  "founded_year": 2025,
+  "estimated_num_employees": 484,
+  "industry": "financial services",
+  "keywords": [
+   "startup",
+   "fintech"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 56000000,
+  "latest_funding_round_date": "2026-07-15T00:00:00.000+00:00",
+  "country": "Canada"
+ },
+ {
+  "id": "f94729759762a5012686fc87",
+  "name": "Cedarleaf",
+  "website_url": "http://www.cedarleaf.example",
+  "primary_domain": "cedarleaf.example",
+  "linkedin_url": "http://www.linkedin.com/company/cedarleaf",
+  "founded_year": 2022,
+  "estimated_num_employees": 1684,
+  "industry": "information technology & services",
+  "keywords": [
+   "marketplace",
+   "edtech",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 28000000,
+  "latest_funding_round_date": "2026-04-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "eb42dc264f7ceaf084cba9f0",
+  "name": "Orbitworks",
+  "website_url": "http://www.orbitworks.example",
+  "primary_domain": "orbitworks.example",
+  "linkedin_url": "http://www.linkedin.com/company/orbitworks",
+  "founded_year": 2014,
+  "estimated_num_employees": 1936,
+  "industry": "e-learning",
+  "keywords": [
+   "b2b",
+   "edtech",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 52000000,
+  "latest_funding_round_date": "2023-03-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "2436f4e89ca6366f3e76823e",
+  "name": "Tidalworks",
+  "website_url": "http://www.tidalworks.example",
+  "primary_domain": "tidalworks.example",
+  "linkedin_url": "http://www.linkedin.com/company/tidalworks",
+  "founded_year": 2018,
+  "estimated_num_employees": 748,
+  "industry": "hospital & health care",
+  "keywords": [
+   "e-commerce",
+   "saas",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 61000000,
+  "latest_funding_round_date": "2026-03-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "7f34f27c3b1ed91737ce02ba",
+  "name": "Brightmint",
+  "website_url": "http://www.brightmint.example",
+  "primary_domain": "brightmint.example",
+  "linkedin_url": "http://www.linkedin.com/company/brightmint",
+  "founded_year": 2021,
+  "estimated_num_employees": 387,
+  "industry": "information technology & services",
+  "keywords": [
+   "ai",
+   "saas",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 46000000,
+  "latest_funding_round_date": "2024-07-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "ec6d28fe771273df2afed6a2",
+  "name": "Embernest",
+  "website_url": "http://www.embernest.example",
+  "primary_domain": "embernest.example",
+  "linkedin_url": "http://www.linkedin.com/company/embernest",
+  "founded_year": 2016,
+  "estimated_num_employees": 717,
+  "industry": "renewables & environment",
+  "keywords": [
+   "analytics",
+   "healthtech",
+   "startup"
+  ],
+  "latest_funding_stage": null,
+  "total_funding": null,
+  "latest_funding_round_date": null,
+  "country": "United States"
+ },
+ {
+  "id": "e8f299d5c4e514d48b501006",
+  "name": "Solarlabs",
+  "website_url": "http://www.solarlabs.example",
+  "primary_domain": "solarlabs.example",
+  "linkedin_url": "http://www.linkedin.com/company/solarlabs",
+  "founded_year": 2024,
+  "estimated_num_employees": 1103,
+  "industry": "marketing & advertising",
+  "keywords": [
+   "b2b",
+   "e-commerce",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 50000000,
+  "latest_funding_round_date": "2026-01-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "5a0d3696d32f988439268efb",
+  "name": "Clearpath",
+  "website_url": "http://www.clearpath.example",
+  "primary_domain": "clearpath.example",
+  "linkedin_url": "http://www.linkedin.com/company/clearpath",
+  "founded_year": 2022,
+  "estimated_num_employees": 734,
+  "industry": "marketing & advertising",
+  "keywords": [
+   "edtech",
+   "marketplace",
+   "startup"
+  ],
+  "latest_funding_stage": null,
+  "total_funding": null,
+  "latest_funding_round_date": null,
+  "country": "Canada"
+ },
+ {
+  "id": "6b33b7c0a52ec0d6be367efa",
+  "name": "Atlasstack",
+  "website_url": "http://www.atlasstack.example",
+  "primary_domain": "atlasstack.example",
+  "linkedin_url": "http://www.linkedin.com/company/atlasstack",
+  "founded_year": 2016,
+  "estimated_num_employees": 1513,
+  "industry": "consumer goods",
+  "keywords": [
+   "saas",
+   "developer tools",
+   "startup"
+  ],
+  "latest_funding_stage": null,
+  "total_funding": null,
+  "latest_funding_round_date": null,
+  "country": "United States"
+ },
+ {
+  "id": "a829fed65c8fdde70dea809c",
+  "name": "Riversync",
+  "website_url": "http://www.riversync.example",
+  "primary_domain": "riversync.example",
+  "linkedin_url": "http://www.linkedin.com/company/riversync",
+  "founded_year": 2018,
+  "estimated_num_employees": 1413,
+  "industry": "hospital & health care",
+  "keywords": [
+   "analytics",
+   "saas",
+   "startup"
+  ],
+  "latest_funding_stage": null,
+  "total_funding": null,
+  "latest_funding_round_date": null,
+  "country": "United Kingdom"
+ },
+ {
+  "id": "787bdd94337ae236ad207119",
+  "name": "Harborfield",
+  "website_url": "http://www.harborfield.example",
+  "primary_domain": "harborfield.example",
+  "linkedin_url": "http://www.linkedin.com/company/harborfield",
+  "founded_year": 2017,
+  "estimated_num_employees": 547,
+  "industry": "logistics & supply chain",
+  "keywords": [
+   "marketplace",
+   "developer tools",
+   "startup"
+  ],
+  "latest_funding_stage": "Series C",
+  "total_funding": 65000000,
+  "latest_funding_round_date": "2026-01-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "fa375b9017d4a358337d6b13",
+  "name": "Atlasforge",
+  "website_url": "http://www.atlasforge.example",
+  "primary_domain": "atlasforge.example",
+  "linkedin_url": "http://www.linkedin.com/company/atlasforge",
+  "founded_year": 2016,
+  "estimated_num_employees": 1563,
+  "industry": "logistics & supply chain",
+  "keywords": [
+   "e-commerce",
+   "startup"
+  ],
+  "latest_funding_stage": null,
+  "total_funding": null,
+  "latest_funding_round_date": null,
+  "country": "Canada"
+ },
+ {
+  "id": "7c2336eeb0177a946b4c501b",
+  "name": "Arclabs",
+  "website_url": "http://www.arclabs.example",
+  "primary_domain": "arclabs.example",
+  "linkedin_url": "http://www.linkedin.com/company/arclabs",
+  "founded_year": 2013,
+  "estimated_num_employees": 1380,
+  "industry": "consumer goods",
+  "keywords": [
+   "e-commerce",
+   "climate",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 54000000,
+  "latest_funding_round_date": "2025-09-15T00:00:00.000+00:00",
+  "country": "United Kingdom"
+ },
+ {
+  "id": "e27a2690fa868c488aac1483",
+  "name": "Swiftloop",
+  "website_url": "http://www.swiftloop.example",
+  "primary_domain": "swiftloop.example",
+  "linkedin_url": "http://www.linkedin.com/company/swiftloop",
+  "founded_year": 2014,
+  "estimated_num_employees": 1102,
+  "industry": "e-learning",
+  "keywords": [
+   "healthtech",
+   "edtech",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 76000000,
+  "latest_funding_round_date": "2026-12-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "177cad97182b8d76897a15a1",
+  "name": "Ironshift",
+  "website_url": "http://www.ironshift.example",
+  "primary_domain": "ironshift.example",
+  "linkedin_url": "http://www.linkedin.com/company/ironshift",
+  "founded_year": 2021,
+  "estimated_num_employees": 1301,
+  "industry": "renewables & environment",
+  "keywords": [
+   "developer tools",
+   "startup"
+  ],
+  "latest_funding_stage": "Series C",
+  "total_funding": 77000000,
+  "latest_funding_round_date": "2026-06-15T00:00:00.000+00:00",
+  "country": "Canada"
+ },
+ {
+  "id": "050c2078cf5861f4b6136e55",
+  "name": "Nimbusmint",
+  "website_url": "http://www.nimbusmint.example",
+  "primary_domain": "nimbusmint.example",
+  "linkedin_url": "http://www.linkedin.com/company/nimbusmint",
+  "founded_year": 2013,
+  "estimated_num_employees": 625,
+  "industry": "computer software",
+  "keywords": [
+   "b2b",
+   "edtech",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 6000000,
+  "latest_funding_round_date": "2025-12-15T00:00:00.000+00:00",
+  "country": "United Kingdom"
+ },
+ {
+  "id": "1dd281df0d9ad9ab70e17aac",
+  "name": "Embercraft",
+  "website_url": "http://www.embercraft.example",
+  "primary_domain": "embercraft.example",
+  "linkedin_url": "http://www.linkedin.com/company/embercraft",
+  "founded_year": 2018,
+  "estimated_num_employees": 895,
+  "industry": "hospital & health care",
+  "keywords": [
+   "e-commerce",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 30000000,
+  "latest_funding_round_date": "2026-10-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "427ccbce4350282951d7888b",
+  "name": "Bluelabs",
+  "website_url": "http://www.bluelabs.example",
+  "primary_domain": "bluelabs.example",
+  "linkedin_url": "http://www.linkedin.com/company/bluelabs",
+  "founded_year": 2013,
+  "estimated_num_employees": 1945,
+  "industry": "hospital & health care",
+  "keywords": [
+   "startup",
+   "climate"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 16000000,
+  "latest_funding_round_date": "2024-08-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "8d92467e7978b1fc3a262825",
+  "name": "Swiftnest",
+  "website_url": "http://www.swiftnest.example",
+  "primary_domain": "swiftnest.example",
+  "linkedin_url": "http://www.linkedin.com/company/swiftnest",
+  "founded_year": 2017,
+  "estimated_num_employees": 480,
+  "industry": "hospital & health care",
+  "keywords": [
+   "fintech",
+   "edtech",
+   "startup"
+  ],
+  "latest_funding_stage": null,
+  "total_funding": null,
+  "latest_funding_round_date": null,
+  "country": "United States"
+ },
+ {
+  "id": "111aaf57f6bda0ec80488713",
+  "name": "Orbitlabs",
+  "website_url": "http://www.orbitlabs.example",
+  "primary_domain": "orbitlabs.example",
+  "linkedin_url": "http://www.linkedin.com/company/orbitlabs",
+  "founded_year": 2023,
+  "estimated_num_employees": 1578,
+  "industry": "logistics & supply chain",
+  "keywords": [
+   "edtech",
+   "ai",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 6000000,
+  "latest_funding_round_date": "2022-01-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "5412b0527c7a4130a5769e9c",
+  "name": "Brightwave",
+  "website_url": "http://www.brightwave.example",
+  "primary_domain": "brightwave.example",
+  "linkedin_url": "http://www.linkedin.com/company/brightwave",
+  "founded_year": 2015,
+  "estimated_num_employees": 965,
+  "industry": "consumer goods",
+  "keywords": [
+   "startup",
+   "fintech"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 45000000,
+  "latest_funding_round_date": "2026-07-15T00:00:00.000+00:00",
+  "country": "Canada"
+ },
+ {
+  "id": "946d5ea38d7fd9399ca2f90e",
+  "name": "Fablescale",
+  "website_url": "http://www.fablescale.example",
+  "primary_domain": "fablescale.example",
+  "linkedin_url": "http://www.linkedin.com/company/fablescale",
+  "founded_year": 2018,
+  "estimated_num_employees": 252,
+  "industry": "computer software",
+  "keywords": [
+   "fintech",
+   "e-commerce",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 20000000,
+  "latest_funding_round_date": "2024-07-15T00:00:00.000+00:00",
+  "country": "Canada"
+ },
+ {
+  "id": "b3acc8a41a7ed61f14c610b6",
+  "name": "Ironnest",
+  "website_url": "http://www.ironnest.example",
+  "primary_domain": "ironnest.example",
+  "linkedin_url": "http://www.linkedin.com/company/ironnest",
+  "founded_year": 2021,
+  "estimated_num_employees": 1736,
+  "industry": "renewables & environment",
+  "keywords": [
+   "fintech",
+   "saas",
+   "startup"
+  ],
+  "latest_funding_stage": null,
+  "total_funding": null,
+  "latest_funding_round_date": null,
+  "country": "United States"
+ },
+ {
+  "id": "253d04c7aa97a8626c32c50e",
+  "name": "Emberlabs",
+  "website_url": "http://www.emberlabs.example",
+  "primary_domain": "emberlabs.example",
+  "linkedin_url": "http://www.linkedin.com/company/emberlabs",
+  "founded_year": 2020,
+  "estimated_num_employees": 1234,
+  "industry": "e-learning",
+  "keywords": [
+   "e-commerce",
+   "developer tools",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 51000000,
+  "latest_funding_round_date": "2024-04-15T00:00:00.000+00:00",
+  "country": "United Kingdom"
+ },
+ {
+  "id": "138064eaaeef716558d7c1ce",
+  "name": "Quietgrid",
+  "website_url": "http://www.quietgrid.example",
+  "primary_domain": "quietgrid.example",
+  "linkedin_url": "http://www.linkedin.com/company/quietgrid",
+  "founded_year": 2025,
+  "estimated_num_employees": 1664,
+  "industry": "information technology & services",
+  "keywords": [
+   "fintech",
+   "climate",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 28000000,
+  "latest_funding_round_date": "2026-04-15T00:00:00.000+00:00",
+  "country": "United Kingdom"
+ },
+ {
+  "id": "1f061b46f4a06bc17669a2a0",
+  "name": "Pixelnest",
+  "website_url": "http://www.pixelnest.example",
+  "primary_domain": "pixelnest.example",
+  "linkedin_url": "http://www.linkedin.com/company/pixelnest",
+  "founded_year": 2025,
+  "estimated_num_employees": 1546,
+  "industry": "e-learning",
+  "keywords": [
+   "fintech",
+   "e-commerce",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 46000000,
+  "latest_funding_round_date": "2022-02-15T00:00:00.000+00:00",
+  "country": "Canada"
+ },
+ {
+  "id": "3fc5f8ae5b569c8987681c27",
+  "name": "Mapleport",
+  "website_url": "http://www.mapleport.example",
+  "primary_domain": "mapleport.example",
+  "linkedin_url": "http://www.linkedin.com/company/mapleport",
+  "founded_year": 2013,
+  "estimated_num_employees": 7,
+  "industry": "logistics & supply chain",
+  "keywords": [
+   "healthtech",
+   "e-commerce",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 69000000,
+  "latest_funding_round_date": "2024-02-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "9162535ead17d2527d7ddd26",
+  "name": "Openloop",
+  "website_url": "http://www.openloop.example",
+  "primary_domain": "openloop.example",
+  "linkedin_url": "http://www.linkedin.com/company/openloop",
+  "founded_year": 2023,
+  "estimated_num_employees": 8,
+  "industry": "internet",
+  "keywords": [
+   "fintech",
+   "marketplace",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 51000000,
+  "latest_funding_round_date": "2023-05-15T00:00:00.000+00:00",
+  "country": "United Kingdom"
+ },
+ {
+  "id": "04f517f63beffad25fa3cbd2",
+  "name": "Orbitpath",
+  "website_url": "http://www.orbitpath.example",
+  "primary_domain": "orbitpath.example",
+  "linkedin_url": "http://www.linkedin.com/company/orbitpath",
+  "founded_year": 2021,
+  "estimated_num_employees": 6,
+  "industry": "consumer goods",
+  "keywords": [
+   "developer tools",
+   "healthtech",
+   "startup"
+  ],
+  "latest_funding_stage": null,
+  "total_funding": null,
+  "latest_funding_round_date": null,
+  "country": "United States"
+ },
+ {
+  "id": "d26ac62d1fe947ebaa00c47f",
+  "name": "Cedarfield",
+  "website_url": "http://www.cedarfield.example",
+  "primary_domain": "cedarfield.example",
+  "linkedin_url": "http://www.linkedin.com/company/cedarfield",
+  "founded_year": 2023,
+  "estimated_num_employees": 10,
+  "industry": "renewables & environment",
+  "keywords": [
+   "fintech",
+   "healthtech",
+   "startup"
+  ],
+  "latest_funding_stage": "Seed",
+  "total_funding": 76000000,
+  "latest_funding_round_date": "2025-12-15T00:00:00.000+00:00",
+  "country": "Canada"
+ },
+ {
+  "id": "c00bc9beaed85c8e54c2eba0",
+  "name": "Quietbase",
+  "website_url": "http://www.quietbase.example",
+  "primary_domain": "quietbase.example",
+  "linkedin_url": "http://www.linkedin.com/company/quietbase",
+  "founded_year": 2018,
+  "estimated_num_employees": 6,
+  "industry": "renewables & environment",
+  "keywords": [
+   "developer tools",
+   "ai",
+   "startup"
+  ],
+  "latest_funding_stage": null,
+  "total_funding": null,
+  "latest_funding_round_date": null,
+  "country": "Canada"
+ },
+ {
+  "id": "e3132e3d9137c0a252f05136",
+  "name": "Arcline",
+  "website_url": "http://www.arcline.example",
+  "primary_domain": "arcline.example",
+  "linkedin_url": "http://www.linkedin.com/company/arcline",
+  "founded_year": 2021,
+  "estimated_num_employees": 8032,
+  "industry": "renewables & environment",
+  "keywords": [
+   "saas",
+   "analytics",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 15000000,
+  "latest_funding_round_date": "2024-03-15T00:00:00.000+00:00",
+  "country": "United States"
+ },
+ {
+  "id": "794693b652c3d1dfec05a929",
+  "name": "Solarline",
+  "website_url": "http://www.solarline.example",
+  "primary_domain": "solarline.example",
+  "linkedin_url": "http://www.linkedin.com/company/solarline",
+  "founded_year": 2016,
+  "estimated_num_employees": 3701,
+  "industry": "hospital & health care",
+  "keywords": [
+   "fintech",
+   "b2b",
+   "startup"
+  ],
+  "latest_funding_stage": "Series A",
+  "total_funding": 32000000,
+  "latest_funding_round_date": "2023-07-15T00:00:00.000+00:00",
+  "country": "Canada"
+ },
+ {
+  "id": "9e43e2e0b6dcfa16c04cc895",
+  "name": "Bluescale",
+  "website_url": "http://www.bluescale.example",
+  "primary_domain": "bluescale.example",
+  "linkedin_url": "http://www.linkedin.com/company/bluescale",
+  "founded_year": 2019,
+  "estimated_num_employees": 5037,
+  "industry": "information technology & services",
+  "keywords": [
+   "healthtech",
+   "climate",
+   "startup"
+  ],
+  "latest_funding_stage": "Series B",
+  "total_funding": 27000000,
+  "latest_funding_round_date": "2023-11-15T00:00:00.000+00:00",
+  "country": "Canada"
+ },
+ {
+  "id": "f52135c0c7b0a67ca2561ce8",
+  "name": "Juniperpath",
+  "website_url": "http://www.juniperpath.example",
+  "primary_domain": "juniperpath.example",
+  "linkedin_url": "http://www.linkedin.com/company/juniperpath",
+  "founded_year": 2014,
+  "estimated_num_employees": 4969,
+  "industry": "information technology & services",
+  "keywords": [
+   "fintech",
+   "startup"
+  ],
+  "latest_funding_stage": null,
+  "total_funding": null,
+  "latest_funding_round_date": null,
+  "country": "United Kingdom"
+ },
+ {
+  "id": "4bee4ef6bb375bf555bdf17e",
+  "name": "Sagecraft",
+  "website_url": "http://www.sagecraft.example",
+  "primary_domain": "sagecraft.example",
+  "linkedin_url": "http://www.linkedin.com/company/sagecraft",
+  "founded_year": 2018,
+  "estimated_num_employees": 6116,
+  "industry": "financial services",
+  "keywords": [
+   "b2b",
+   "marketplace",
+   "startup"
+  ],
+  "latest_funding_stage": null,
+  "total_funding": null,
+  "latest_funding_round_date": null,
+  "country": "United Kingdom"
+ }
+]
