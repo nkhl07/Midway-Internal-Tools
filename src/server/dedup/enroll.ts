@@ -23,7 +23,7 @@ import type { PrismaClient } from "@/generated/prisma/client";
 import { ApolloApiError, type ApolloClient } from "@/server/apollo/client";
 import { DRY_RUN_ID_PREFIX } from "@/server/apollo/dry-run-client";
 import { audit, SYSTEM, userActor, type Actor } from "@/server/audit";
-import { isUniqueViolation, Prisma, type Tx } from "@/server/db";
+import { isUniqueViolation, Prisma, type Db, type Tx } from "@/server/db";
 import { getEnv } from "@/server/env";
 import { log } from "@/server/log";
 import { getRules, type Rules } from "@/server/settings";
@@ -507,6 +507,7 @@ export async function stopEnrollment(
     if (e.prospect.stage === "IN_SEQUENCE" || e.prospect.stage === "OPENED") {
       await setStage(tx, e.prospectId, "FINISHED_NO_REPLY", userActor(input.userId), "sequence stopped");
     }
+    await closeUnsentMessages(tx, { enrollmentId: e.id }, "Sequence stopped before this step was due");
     await audit(tx, {
       actor: userActor(input.userId),
       action: "ENROLLMENT_STOPPED",
@@ -516,6 +517,31 @@ export async function stopEnrollment(
     });
   }, TX_OPTIONS);
   return { ok: true, message: "Sequence stopped. No further emails will be sent to this person." };
+}
+
+/**
+ * Emails still marked as scheduled that will never be sent: their sequence has
+ * ended, or (with `overdueBefore`) they are long past due and Apollo no longer
+ * lists them, as happens when someone stops a contact in Apollo's own UI. Apollo
+ * drops such emails from its list, so the sync would not hear about them again;
+ * without this they would show as "Scheduled" forever. If Apollo does report one
+ * again later, the sync simply overwrites the status.
+ */
+export async function closeUnsentMessages(
+  db: Db,
+  scope: { enrollmentId: string } | { overdueBefore: Date | null },
+  reason = "Sequence ended before this step was due",
+): Promise<number> {
+  const result = await db.emailMessage.updateMany({
+    where: {
+      status: { in: ["SCHEDULED", "DRAFTED"] },
+      ...("enrollmentId" in scope
+        ? { enrollmentId: scope.enrollmentId }
+        : { OR: [{ enrollment: { status: { in: ["STOPPED", "FINISHED"] } } }, ...(scope.overdueBefore ? [{ scheduledAt: { lt: scope.overdueBefore } }] : [])] }),
+    },
+    data: { status: "NOT_SENT", notSentReason: reason },
+  });
+  return result.count;
 }
 
 /**

@@ -16,7 +16,7 @@ import type { PrismaClient } from "@/generated/prisma/client";
 import { ApolloApiError, type ApolloClient } from "@/server/apollo/client";
 import { MockApolloClient } from "@/server/apollo/mock-client";
 import type { Prisma } from "@/server/db";
-import { recoverPendingEnrollments } from "@/server/dedup/enroll";
+import { closeUnsentMessages, recoverPendingEnrollments } from "@/server/dedup/enroll";
 import { detectDuplicateRecipients } from "@/server/dedup/reconcile";
 import { log } from "@/server/log";
 import { parseApolloDate } from "@/server/time";
@@ -47,6 +47,8 @@ export const LIMITS = {
   recentDaysBack: 1,
   recentMaxDaysBack: 14,
   recentMaxPages: 40,
+  /** A scheduled email this many days past due that Apollo no longer lists was cancelled, not sent. */
+  overdueDays: 3,
   engagementShortDays: 3,
   engagementLongDays: 30,
   engagementMaxPages: 30,
@@ -178,6 +180,7 @@ export async function syncAll(deps: Deps, opts: SyncOptions = {}): Promise<SyncR
     }
   });
 
+  let emailsComplete = false;
   await step("emails", async () => {
     if (opts.full) {
       let total = emptyPass();
@@ -195,6 +198,7 @@ export async function syncAll(deps: Deps, opts: SyncOptions = {}): Promise<SyncR
       const from = Math.max(Math.min(now.getTime(), lastGood) - limits.recentDaysBack * dayMs, now.getTime() - limits.recentMaxDaysBack * dayMs);
       report.messages = await syncMessageWindow(deps, { from: new Date(from), to: new Date(now.getTime() + dayMs), mode: "due_at", maxPages: limits.recentMaxPages }, run);
     }
+    emailsComplete = !report.messages.truncated;
   });
 
   await step("engagement", async () => {
@@ -211,6 +215,10 @@ export async function syncAll(deps: Deps, opts: SyncOptions = {}): Promise<SyncR
     await linkOrphanMessages(prisma);
   });
 
+  await step("ended sequences", async () => {
+    // "Long past due" is only trusted when this run read every email in its window.
+    await closeUnsentMessages(prisma, { overdueBefore: emailsComplete ? new Date(now.getTime() - limits.overdueDays * 86_400_000) : null });
+  });
   await step("open counts", () => fillCounts(deps, [...state.newlyOpened], limits.activitiesPerRun));
   await step("reply times", () => fillReplyTimes(deps, state.newlyReplied, limits.replyTimesPerRun));
 
