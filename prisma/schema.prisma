@@ -290,7 +290,8 @@ model Enrollment {
   /// reports for the same person are recorded as Conflict rows, not here.
   prospectId    String           @unique
   sequenceId    String
-  senderUserId  String
+  /// Null only for enrollments imported from the Apollo UI whose Apollo user is not mapped to a member.
+  senderUserId  String?
   mailboxId     String?
   status        EnrollmentStatus @default(PENDING)
   source        EnrollmentSource @default(APP)
@@ -311,7 +312,7 @@ model Enrollment {
 
   prospect Prospect       @relation(fields: [prospectId], references: [id])
   sequence Sequence       @relation(fields: [sequenceId], references: [id])
-  sender   User           @relation(fields: [senderUserId], references: [id])
+  sender   User?          @relation(fields: [senderUserId], references: [id])
   mailbox  Mailbox?       @relation(fields: [mailboxId], references: [id])
   messages EmailMessage[]
 
