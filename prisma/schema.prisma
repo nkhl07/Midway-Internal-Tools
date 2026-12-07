@@ -110,6 +110,10 @@ enum ActorType {
 }
 
 enum SearchRunStatus {
+  /// Counting matches (1 Company Search call); nothing is saved yet.
+  PREVIEWING
+  /// Count is ready; waiting for the member to press Run.
+  PREVIEWED
   QUEUED
   RUNNING
   SUCCEEDED

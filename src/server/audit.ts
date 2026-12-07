@@ -29,12 +29,15 @@ export type AuditAction =
   | "PROSPECT_DUPLICATE"
   | "NOTE_UPDATED"
   | "SEARCH_RUN_STARTED"
+  | "SEARCH_RUN_FINISHED"
+  | "SEARCH_RUN_CANCELLED"
+  | "PRESET_CHANGED"
   | "ENRICHMENT_REQUESTED";
 
 export type AuditInput = {
   actor: Actor;
   action: AuditAction;
-  entityType: "Prospect" | "Enrollment" | "Company" | "Suppression" | "AppSetting" | "Conflict" | "User" | "Mailbox" | "SearchRun";
+  entityType: "Prospect" | "Enrollment" | "Company" | "Suppression" | "AppSetting" | "Conflict" | "User" | "Mailbox" | "SearchRun" | "SearchPreset" | "Sequence";
   entityId: string;
   payload?: Prisma.InputJsonValue;
 };
