@@ -261,7 +261,9 @@ describe("dashboard numbers", () => {
     await changeStageManually(prisma, { prospectId: marcusIds[0]!, to: "INTERESTED", userId: w.marcus.id, isAdmin: false });
     await changeStageManually(prisma, { prospectId: marcusIds[0]!, to: "MEETING_BOOKED", userId: w.marcus.id, isAdmin: false });
     await changeStageManually(prisma, { prospectId: marcusIds[1]!, to: "INTERESTED", userId: w.marcus.id, isAdmin: false });
-    const reached = await outcomes(prisma, { from: range.from, to: new Date() });
+    // Stage events are stamped by the database, which rounds to the millisecond;
+    // a margin keeps an event written this instant inside the (exclusive) end.
+    const reached = await outcomes(prisma, { from: range.from, to: new Date(Date.now() + 1000) });
     expect(reached.get("")).toMatchObject({ INTERESTED: 2, MEETING_BOOKED: 1, WON: 0 });
     expect(reached.get(w.marcus.id)).toMatchObject({ INTERESTED: 2, MEETING_BOOKED: 1 });
     expect(reached.has(w.sofia.id)).toBe(false);

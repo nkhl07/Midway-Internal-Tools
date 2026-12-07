@@ -1,4 +1,14 @@
-# Local development: Postgres only. Run the app with `npm run dev` and `npm run worker`.
+# Local development needs Postgres only:
+#
+#   docker compose up -d          # Postgres on localhost:5433
+#   npm run dev                   # web, with hot reload
+#   npm run worker:dev            # worker, with hot reload
+#
+# To run the production image locally as well (web on http://localhost:3000 and
+# one worker), add the "app" profile. It reads secrets from .env, runs with
+# NODE_ENV=production, so sign-in needs real Google credentials:
+#
+#   docker compose --profile app up --build
 services:
   db:
     image: postgres:16-alpine
@@ -16,6 +26,30 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  web:
+    profiles: ["app"]
+    build: .
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://midway:midway@db:5432/midway
+      AUTH_URL: http://localhost:3000
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  worker:
+    profiles: ["app"]
+    build: .
+    command: npm run worker:prod
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://midway:midway@db:5432/midway
+    depends_on:
+      db:
+        condition: service_healthy
 
 volumes:
   pgdata:

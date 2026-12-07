@@ -257,7 +257,7 @@ export async function ApolloTab() {
               {mode === "mock" ? "Mock: Apollo is simulated with sample data. Nothing is sent." : mode === "dry-run" ? "Dry run: reads use the real Apollo account; contacts are not created and nobody is enrolled." : "Live: enrollments are sent to Apollo."}
             </dd>
             <dt className="text-muted-foreground">API key</dt>
-            <dd>{mode === "mock" ? "Not used in mock mode" : "Set on the server (never shown here)"}</dd>
+            <dd>{mode === "mock" ? "Not used in mock mode" : "Held by the worker process only (never shown here or sent to the browser)"}</dd>
             <dt className="text-muted-foreground">Daily cap time zone</dt>
             <dd>{env.capTimezone}</dd>
           </dl>

@@ -9,8 +9,17 @@ function create(): PrismaClient {
   return new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
 }
 
-/** One client per process (and per dev-server hot reload). */
-export const prisma: PrismaClient = globalForPrisma.__prisma ?? (globalForPrisma.__prisma = create());
+/**
+ * One client per process (and per dev-server hot reload), created on first use
+ * rather than on import, so `next build` works without a database URL.
+ */
+export const prisma: PrismaClient = new Proxy({} as PrismaClient, {
+  get(_target, prop) {
+    const client = (globalForPrisma.__prisma ??= create());
+    const value: unknown = Reflect.get(client, prop, client);
+    return typeof value === "function" ? value.bind(client) : value;
+  },
+});
 
 /** The client type inside `prisma.$transaction(async (tx) => ...)`. */
 export type Tx = Prisma.TransactionClient;

@@ -27,7 +27,8 @@ export function getApolloClient(): ApolloClient {
     log.info("apollo.client", { mode: "mock" });
     return instance;
   }
-  const live = new HttpApolloClient({ apiKey: env.apolloApiKey!, plan: env.apolloPlan });
+  if (!env.apolloApiKey) throw new Error("APOLLO_MODE=live requires APOLLO_API_KEY on the worker");
+  const live = new HttpApolloClient({ apiKey: env.apolloApiKey, plan: env.apolloPlan });
   liveInstance = live;
   instance = env.dryRun ? wrapDryRun(live) : live;
   log.info("apollo.client", { mode: "live", dryRun: env.dryRun, plan: env.apolloPlan });

@@ -5,7 +5,7 @@ import { NextResponse, type NextRequest } from "next/server";
  * before any page renders. The real check (valid session, member still active,
  * role) runs on the server for every page and action in server/auth/session.ts.
  */
-const PUBLIC_PREFIXES = ["/login", "/api/auth"];
+const PUBLIC_PREFIXES = ["/login", "/api/auth", "/api/health"];
 const SESSION_COOKIES = ["authjs.session-token", "__Secure-authjs.session-token"];
 
 export function proxy(request: NextRequest) {

@@ -1,6 +1,6 @@
 # Architecture plan
 
-Draft for review. Schema: [prisma/schema.prisma](../prisma/schema.prisma). Apollo facts: [apollo-notes.md](apollo-notes.md).
+The plan the app was built from; setup and deployment are in the [README](../README.md). Schema: [prisma/schema.prisma](../prisma/schema.prisma). Apollo facts: [apollo-notes.md](apollo-notes.md).
 
 ## Processes
 

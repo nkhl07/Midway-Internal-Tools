@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+.env
+.env.*
+!.env.example
+.data
+.omc
+.claude
+coverage
+tests
+docs
+*.tsbuildinfo
+npm-debug.log*
+.DS_Store

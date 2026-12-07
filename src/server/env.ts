@@ -21,7 +21,7 @@ const EnvSchema = z.object({
 export type AppEnv = {
   nodeEnv: "development" | "test" | "production";
   databaseUrl: string;
-  /** mock = fixture-backed fake; live = real Apollo API. */
+  /** mock = fixture-backed fake; live = real Apollo API. Without APOLLO_MODE: live if a key is set, else mock. */
   apolloMode: "mock" | "live";
   apolloApiKey: string | undefined;
   apolloPlan: "free" | "basic" | "professional" | "organization";
@@ -48,9 +48,8 @@ export function getEnv(): AppEnv {
   const e = parsed.data;
   const apiKey = e.APOLLO_API_KEY?.trim() || undefined;
   const apolloMode = e.APOLLO_MODE ?? (apiKey ? "live" : "mock");
-  if (apolloMode === "live" && !apiKey) {
-    throw new Error("APOLLO_MODE=live requires APOLLO_API_KEY");
-  }
+  // The key is only required by the process that talks to Apollo (the worker;
+  // see apollo/index.ts), so the web process can run without ever holding it.
   cached = {
     nodeEnv: e.NODE_ENV,
     databaseUrl: e.DATABASE_URL,
