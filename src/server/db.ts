@@ -6,7 +6,11 @@ const globalForPrisma = globalThis as unknown as { __prisma?: PrismaClient };
 function create(): PrismaClient {
   const connectionString = process.env.DATABASE_URL;
   if (!connectionString) throw new Error("DATABASE_URL is not set");
-  return new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
+  // On Vercel every function instance has its own pool, and many instances can
+  // be up at once. Keep each pool small and let idle connections go quickly so
+  // together they stay well under Postgres' connection limit.
+  const pool = process.env.VERCEL ? { max: 3, idleTimeoutMillis: 5_000 } : {};
+  return new PrismaClient({ adapter: new PrismaPg({ connectionString, ...pool }) });
 }
 
 /**

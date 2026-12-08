@@ -56,7 +56,7 @@ function sender(): Promise<PgBoss> {
     const connectionString = process.env.DATABASE_URL;
     if (!connectionString) throw new Error("DATABASE_URL is not set");
     globalForBoss.__boss = (async () => {
-      const boss = new PgBoss({ connectionString, supervise: false, schedule: false, max: 2 });
+      const boss = new PgBoss({ connectionString, supervise: false, schedule: false, max: process.env.VERCEL ? 1 : 2 });
       boss.on("error", (err) => console.error(JSON.stringify({ level: "error", msg: "pgboss.error", error: String(err) })));
       await boss.start();
       await ensureQueues(boss);

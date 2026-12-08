@@ -82,12 +82,12 @@ Tests run against a real Postgres database (`TEST_DATABASE_URL`, created by dock
 
 | Variable | Needed by | What it does |
 |---|---|---|
-| `DATABASE_URL` | web, worker | Postgres connection string |
+| `DATABASE_URL` | web, worker | Postgres connection string. In production the worker uses Railway's private address and the web app (on Vercel) its public one; see [Deploying](#deploying-vercel--railway) |
 | `TEST_DATABASE_URL` | tests only | A separate database for `npm test`. Must differ from `DATABASE_URL` |
 | `AUTH_SECRET` | web | Session signing secret. Generate with `npx auth secret` |
 | `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | web | Google OAuth client (see below) |
-| `AUTH_URL` | web | Public URL of the app, e.g. `https://outreach.example.org`. Google sends people back here after sign-in. On Render and Railway it defaults to the address the host gives the service; set it when you use a custom domain or another host |
-| `SEED_ADMIN_EMAIL` | web | Google account of the first admin. Used only while no active admin exists |
+| `AUTH_URL` | web, optional | Public URL of the app, e.g. `https://outreach.example.org`. Google sends people back here after sign-in. Not needed on Vercel, which passes on the address the visitor used; set it when you use a custom domain |
+| `SEED_ADMIN_EMAIL` | worker | Google account of the first admin. The worker adds it when it starts, only while no active admin exists |
 | `AUTH_DEV_LOGIN` | web, local only | `true` = sign in as any member without Google. Ignored when `NODE_ENV=production` |
 | `APOLLO_MODE` | web, worker | `mock` (simulated) or `live`. Set it explicitly in production so both processes agree |
 | `APOLLO_API_KEY` | **worker only** | Apollo master API key. Never sent to the browser, never logged |
@@ -139,41 +139,70 @@ Each member sends from their own Apollo mailbox. A member can't claim or enroll 
 
 Emails sent from an unmapped mailbox are still recorded, but nobody can enroll from it.
 
-## Deploying (web + worker + Postgres)
+## Deploying (Vercel + Railway)
 
-Both processes run from the one [Dockerfile](Dockerfile):
-
-| Process | Command | Notes |
+| Piece | Where | How it runs |
 |---|---|---|
-| web | `npm run start:prod` (the image default) | Applies migrations, makes sure a first admin exists, serves on `$PORT`. Health check: `GET /api/health` |
-| worker | `npm run worker:prod` | Applies migrations, then runs the job worker. **One instance only** |
+| **web** | Vercel | The Next.js app as Vercel functions ([vercel.json](vercel.json)). Builds with `npm run build`; needs no database or secrets to build |
+| **worker** | Railway | The [Dockerfile](Dockerfile) with `npm run worker:prod` ([railway.json](railway.json)): applies migrations, adds the first admin while there is none, then runs the job worker. **One replica only** |
+| **Postgres 16** | Railway | Railway's PostgreSQL service, in the same project as the worker |
 
-### Render
+The worker owns the database: it applies migrations and adds the first admin every time it starts, because Vercel has no start-up step. Put the worker and Postgres in Railway's **US East (Virginia)** region; the web app is pinned to Vercel's `iad1` (Washington, D.C.) region in `vercel.json`, so every page's database queries stay on the same coast.
 
-[render.yaml](render.yaml) describes all three pieces.
+### 1. Railway: Postgres and the worker (do this first)
 
 1. Push this repository to GitHub.
-2. In Render choose **New → Blueprint** and pick the repository.
-3. Render asks for the values marked `sync: false`: `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`, `SEED_ADMIN_EMAIL` (web) and `APOLLO_API_KEY` (worker). `AUTH_SECRET` is generated and `DATABASE_URL` is wired to the database.
-4. After the first deploy, add `https://<web-service>.onrender.com/api/auth/callback/google` to the Google OAuth client and sign in as the first admin.
-5. With a custom domain, set `AUTH_URL` on the web service to `https://your-domain` and add `https://your-domain/api/auth/callback/google` to the Google OAuth client.
+2. In Railway create a project and add a **PostgreSQL** database. Under its **Settings → Networking**, make sure a public TCP proxy is enabled: Vercel reaches the database through it.
+3. Add a service with **Deploy from GitHub repo** and pick this repository. Railway reads [railway.json](railway.json): it builds the Dockerfile and starts `npm run worker:prod` with one replica. Do not generate a public domain for it; the worker serves nothing.
+4. In the service's **Settings → Region**, pick the same region as the database (US East).
+5. Variables on the worker:
 
-The Blueprint starts in **live + dry run**. When you are ready to send, set `DRY_RUN` to `false` in the `midway-outreach-shared` environment group; both services pick it up.
+   | Variable | Value |
+   |---|---|
+   | `DATABASE_URL` | `${{Postgres.DATABASE_URL}}` (Railway's private network) |
+   | `APOLLO_API_KEY` | The Apollo master key (see below). The worker is the only place it goes |
+   | `SEED_ADMIN_EMAIL` | Your Google account's email |
+   | `APOLLO_MODE` | `live` |
+   | `DRY_RUN` | `true` to start with |
+   | `APOLLO_PLAN` | `basic` (or your plan) |
+   | `CAP_TIMEZONE` | `America/New_York` |
+   | `LOG_LEVEL` | `info` |
 
-Background workers have no free plan on Render, and the plans in the Blueprint are Render's defaults; change them in the dashboard.
+6. Deploy. The log should show the migrations applied, `admin.ensure` and the worker starting.
 
-### Railway
+### 2. Vercel: the web app
 
-Railway has no blueprint file for this, so set it up in the dashboard:
+1. In Vercel choose **Add New → Project** and import the repository. The Next.js preset and [vercel.json](vercel.json) cover the build; leave the build settings alone.
+2. Before the first deploy, add these environment variables for the **Production** environment:
 
-1. New project → **Deploy from GitHub repo**. Railway builds the Dockerfile. This is the **web** service; leave its start command empty, set the health check path to `/api/health`, and generate a public domain.
-2. Add a **PostgreSQL** database to the project.
-3. Add a second service from the same repository for the **worker**, set its start command to `npm run worker:prod`, give it no public domain, and keep it at one replica.
-4. Variables: on both services set `DATABASE_URL` to `${{Postgres.DATABASE_URL}}`, plus `APOLLO_MODE`, `DRY_RUN`, `APOLLO_PLAN` and `CAP_TIMEZONE`. On web add `AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` and `SEED_ADMIN_EMAIL`. On the worker add `APOLLO_API_KEY`.
+   | Variable | Value |
+   |---|---|
+   | `DATABASE_URL` | The Postgres service's `DATABASE_PUBLIC_URL` from Railway (the one with `proxy.rlwy.net` in it), with `?sslmode=no-verify` added to the end |
+   | `AUTH_SECRET` | Generate with `npx auth secret` |
+   | `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` | The Google OAuth client (see [Google sign-in](#google-sign-in)) |
+   | `APOLLO_MODE` | `live`, the same as the worker |
+   | `DRY_RUN` | The same as the worker |
+   | `CAP_TIMEZONE` | The same as the worker |
+   | `LOG_LEVEL` | `info` |
 
-### Anywhere else
+   Do not add `APOLLO_API_KEY` here: the web app never talks to Apollo.
 
-Any host that can run a Docker image twice against one Postgres 16 database works. `docker compose --profile app up --build` runs the same image locally.
+   `sslmode=no-verify` encrypts the connection to Railway's proxy; Railway's database uses a self-signed certificate, so it can't be verified against a public authority.
+
+3. Deploy. Add `https://<project>.vercel.app/api/auth/callback/google` to the Google OAuth client, open the site and sign in as the first admin.
+4. With a custom domain, add it in Vercel, then add `https://your-domain/api/auth/callback/google` to the Google OAuth client.
+
+### Keeping the two in step
+
+- **`APOLLO_MODE`, `DRY_RUN` and `CAP_TIMEZONE` live in two places.** Vercel and Railway don't share variables, so change them on both and redeploy both. The bar at the top of every page shows the web app's mode; the worker logs its own on start-up.
+- **Schema changes.** A push deploys to both at once. The worker applies new migrations when it starts, which can be a minute or two after Vercel has the new web app live; during that gap, pages that use the new columns fail. For a change that matters, deploy the worker first (Railway → **Deploy**), then let Vercel build.
+- **Preview deployments.** Keep the variables above on **Production** only, so a branch preview can never write to the real database. Google sign-in only works on addresses you have added to the OAuth client, so previews can't be signed in to anyway.
+- **Connections.** Each Vercel function instance keeps at most 4 database connections (3 for queries, closed after 5 seconds idle, and 1 for queueing jobs; see `src/server/db.ts` and `src/server/jobs/queue.ts`), well under Postgres' limit of 100.
+- **Railway network costs.** Traffic from Vercel to the database goes over Railway's public proxy, which Railway bills as egress. For a club-sized pipeline that is small.
+
+### Locally, or anywhere else
+
+`docker compose --profile app up --build` runs the web app and the worker from the same image against a local Postgres. Any host that can run the image (web with the default command, one worker with `npm run worker:prod`) against one Postgres 16 database works too.
 
 Do not run `npm run db:seed` against production: it adds the sample members.
 
@@ -185,7 +214,7 @@ Do not run `npm run db:seed` against production: it adds the sample members.
 4. Check **Admin → Company rules** (size ranges, who may be contacted, people per company).
 5. Open every active sequence template in Apollo and tick off **Admin → Compliance**: real sender identity, physical mailing address, working opt-out line (CAN-SPAM). The sync also warns when a sequence's sent emails contain no opt-out wording.
 6. Do one dry-run enrollment and read the worker log to see what would have been sent to Apollo.
-7. Set `DRY_RUN=false`, enroll a small batch, and confirm in Apollo that each person is in exactly one sequence.
+7. Set `DRY_RUN=false` on both Vercel and Railway, redeploy both, enroll a small batch, and confirm in Apollo that each person is in exactly one sequence.
 
 ## How nobody gets emailed twice
 

@@ -1,5 +1,7 @@
-# One image for both processes. The web service runs the default command;
-# the worker runs `npm run worker:prod` (see render.yaml / README).
+# One image for both processes. In production only the worker uses it (on
+# Railway, which runs `npm run worker:prod`; see railway.json); the web app is
+# deployed to Vercel. `docker compose --profile app` runs both from it locally:
+# the web service with the default command, the worker with `npm run worker:prod`.
 FROM node:22-bookworm-slim AS base
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
@@ -20,5 +22,5 @@ ENV NODE_ENV=production
 COPY --from=build --chown=node:node /app ./
 USER node
 EXPOSE 3000
-# Applies pending migrations, makes sure a first admin exists, then serves on $PORT (default 3000).
+# Applies pending migrations, then serves on $PORT (default 3000).
 CMD ["npm", "run", "start:prod"]
